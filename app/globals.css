@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* 사이트 색상 — 여기 한 곳만 바꾸면 전체 색이 바뀝니다.
+   Tailwind에서 bg-bg, bg-card, text-ink, text-muted, text-accent 처럼 씁니다. */
+@theme {
+  --color-bg: #0D0F0E;
+  --color-card: #171A18;
+  --color-card-2: #1D211E;
+  --color-ink: #F4F5F0;
+  --color-muted: #8C938B;
+  --color-accent: #C8FF2E;
+  --color-line: #252925;
+  --color-line-2: #323732;
+  --color-danger: #FF5A4E;
+
+  --font-sans: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+  --font-display: var(--font-oswald), "Pretendard", sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}

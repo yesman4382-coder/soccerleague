@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>대경 대학 축구리그</title>
+  <meta name="description" content="대구·경산권 대학생 아마추어 축구 리그 공식 사이트">
+  <meta name="theme-color" content="#0D0F0E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home">
+  <header id="site-header"></header>
+
+  <main>
+    <!-- 메인 슬라이드 -->
+    <section class="hero" aria-roledescription="carousel" aria-label="주요 소식">
+      <div class="hero-track" id="hero-track"></div>
+      <div class="hero-ctrl container">
+        <span class="hero-count" id="hero-count"></span>
+        <div class="hero-segs" id="hero-segs"></div>
+        <div class="hero-arrows">
+          <button class="hero-arrow prev" type="button" aria-label="이전 슬라이드">←</button>
+          <button class="hero-arrow next" type="button" aria-label="다음 슬라이드">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 경기 스코어 띠 -->
+    <section class="ticker" aria-label="경기 일정과 결과">
+      <div class="ticker-head container">
+        <h2>경기 일정·결과</h2>
+        <div class="ticker-ctrl">
+          <a class="link-arrow is-soon" href="#" onclick="return false">전체 일정</a>
+          <button type="button" class="tk-btn" data-dir="-1" aria-label="이전 경기">←</button>
+          <button type="button" class="tk-btn" data-dir="1" aria-label="다음 경기">→</button>
+        </div>
+      </div>
+      <div class="ticker-scroll" id="ticker"></div>
+    </section>
+
+    <!-- 본문 -->
+    <div class="container home-body">
+      <div class="home-main">
+        <section class="block">
+          <div class="block-head">
+            <h2>공지사항</h2>
+            <a class="link-arrow is-soon" href="#" onclick="return false">전체 보기</a>
+          </div>
+          <div id="news"></div>
+        </section>
+
+        <section class="block">
+          <div class="block-head">
+            <h2>시즌 기록</h2>
+            <a class="link-arrow is-soon" href="#" onclick="return false">기록 더보기</a>
+          </div>
+          <div id="records"></div>
+        </section>
+      </div>
+
+      <aside class="home-side">
+        <section class="stand-widget">
+          <div class="block-head">
+            <h2>순위</h2>
+            <a class="link-arrow is-soon" href="#" onclick="return false">전체 순위표</a>
+          </div>
+          <div id="standings"></div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- 참가신청 배너 -->
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <h2 id="cta-title"></h2>
+        <p>대구·경산권 대학 축구팀이라면<br>누구나 신청할 수 있습니다.</p>
+        <a class="btn btn-dark is-soon" href="#" onclick="return false" title="준비 중">참가신청 <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/standings.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

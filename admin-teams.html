@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>팀 관리 · 운영진 | 대경 대학 축구리그</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin">
+  <header id="site-header"></header>
+
+  <main class="container admin-main">
+    <div class="admin-title">
+      <div>
+        <p class="eyebrow">운영진</p>
+        <h1>팀 관리</h1>
+      </div>
+    </div>
+
+    <div class="alert">
+      <strong>임시 운영 모드</strong> — 지금은 이 컴퓨터의 브라우저에만 저장됩니다.
+      3단계(Supabase 연결) 후에는 사이트 방문자 모두에게 보이고, 5단계에서 운영진 로그인이 붙습니다.
+    </div>
+
+    <div class="admin-grid">
+      <!-- 팀 등록/수정 -->
+      <section class="card">
+        <div class="card-head"><h2 id="form-title">새 팀 등록</h2></div>
+        <form id="team-form" class="form" novalidate>
+          <input type="hidden" name="id">
+          <label><span>팀 이름 <em>*</em></span>
+            <input name="name" required maxlength="30" placeholder="예: 블루윙스">
+          </label>
+          <div class="form-row">
+            <label>약칭 (배지 글자)
+              <input name="short_name" maxlength="3" placeholder="예: BW">
+            </label>
+            <label><span>소속 대학 <em>*</em></span>
+              <input name="university" required maxlength="30" placeholder="예: 경북대학교">
+            </label>
+          </div>
+          <div class="form-row">
+            <label>대표 색상
+              <input type="color" name="color_primary" value="#2B302C">
+            </label>
+            <label>보조 색상 (글자색)
+              <input type="color" name="color_secondary" value="#F4F5F0">
+            </label>
+          </div>
+          <label>팀 로고 (선택, 이미지 파일)
+            <input type="file" name="logo_file" accept="image/*">
+          </label>
+          <div class="logo-preview">
+            <div id="badge-preview"></div>
+            <button type="button" class="btn-text" id="logo-remove" hidden>로고 삭제</button>
+          </div>
+          <label>팀 소개 (선택)
+            <textarea name="intro" rows="3" maxlength="300" placeholder="팀 소개, 창단 연도, 주 훈련 장소 등"></textarea>
+          </label>
+          <p class="form-error" id="form-error" role="alert"></p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submit-btn">등록하기</button>
+            <button type="button" class="btn btn-line" id="cancel-btn" hidden>취소</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 등록된 팀 -->
+      <section class="card">
+        <div class="card-head">
+          <h2>등록된 팀 <span class="count" id="team-count"></span></h2>
+        </div>
+        <div id="admin-team-list"></div>
+
+        <div class="sample-box">
+          <p>디자인을 미리 보고 싶다면 샘플 데이터(팀 6개, 경기, 공지)를 넣어 보세요. 직접 등록한 팀은 지워지지 않습니다.</p>
+          <button type="button" class="btn btn-line" id="sample-load">샘플 데이터 넣기</button>
+          <button type="button" class="btn btn-line" id="sample-clear">샘플 데이터 지우기</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/admin-teams.js"></script>
+</body>
+</html>

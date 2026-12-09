@@ -13,7 +13,7 @@
 
 - [x] 1단계: 프로젝트 생성과 Supabase 연결
 - [x] 2단계: DB 테이블과 RLS(보안 정책)
-- [ ] 3단계: 관리자 로그인과 /admin 보호
+- [x] 3단계: 관리자 로그인과 /admin 보호
 - [ ] 4단계: 팀·선수·일정·결과 입력 화면
 - [ ] 5단계: 공개 페이지 연동
 - [ ] 6단계: 보안 점검과 배포
@@ -31,7 +31,8 @@
 | `app/` | 화면(페이지) |
 | `lib/supabase/` | Supabase 연결 코드 (`admin.ts` 는 서버 전용 비밀 키 사용) |
 | `supabase/` | DB 테이블(01), 보안 정책(02), 관리자 등록(03) SQL — SQL Editor 에 순서대로 실행 |
-| `scripts/` | 검사 스크립트 (`node --env-file=.env.local scripts/verify-rls.mjs`) |
+| `scripts/` | 검사 스크립트: `verify-rls.mjs` (DB 권한), `verify-auth.mjs` (관리자 로그인·보호, 사이트 실행 중 주소를 붙여 실행) |
+| `proxy.ts` | /admin 보호 (Next.js 16 의 middleware) |
 | `docs/` | 기획안 |
 | `prototype/` | 초기 정적 HTML 디자인 시안 (참고용) |
 

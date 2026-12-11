@@ -67,8 +67,8 @@
       '<h1>' + esc(LEAGUE.name).replace(' 축구리그', '<br>축구리그') + '</h1>' +
       '<p class="s-desc">대구·경산권 대학생들이 함께 만드는 아마추어 축구 리그.<br>모든 경기의 결과와 순위를 가장 빠르게 확인하세요.</p>' +
       '<div class="s-actions">' +
-        '<a class="btn btn-accent is-soon" href="#" onclick="return false" title="준비 중">경기 일정 <span aria-hidden="true">→</span></a>' +
-        '<a class="btn btn-outline is-soon" href="#" onclick="return false" title="준비 중">리그 소개</a>' +
+        '<a class="btn btn-accent" href="matches.html">경기 일정 <span aria-hidden="true">→</span></a>' +
+        '<a class="btn btn-outline" href="standings.html">리그 순위</a>' +
       '</div>' +
     '</div>' +
     '<div class="s-year" aria-hidden="true">' + esc(LEAGUE.season.slice(-2)) + '</div>'));

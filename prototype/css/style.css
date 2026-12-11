@@ -36,17 +36,17 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
 
 /* ---------- 참가팀 로고 줄 ---------- */
 .clubbar { background: var(--bg); border-bottom: 1px solid var(--line); }
-.clubbar-inner { display: flex; align-items: center; gap: 24px; height: 48px; }
+.clubbar-inner { display: flex; align-items: center; gap: 28px; height: 60px; }
 .clubbar-label {
-  font-size: 12px; font-weight: 600; color: var(--muted); flex-shrink: 0;
-  padding-right: 24px; border-right: 1px solid var(--line); line-height: 20px;
+  font-size: 14px; font-weight: 600; color: var(--muted); flex-shrink: 0;
+  padding-right: 28px; border-right: 1px solid var(--line); line-height: 24px;
 }
 .clubbar-list {
-  flex: 1; min-width: 0; display: flex; align-items: center; gap: 20px;
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 22px;
   overflow-x: auto; scrollbar-width: none; padding: 4px 2px;
 }
 .clubbar-list::-webkit-scrollbar { display: none; }
-.club-logo { position: relative; flex-shrink: 0; display: inline-flex; opacity: .85; transition: opacity .15s; cursor: default; }
+.club-logo { position: relative; flex-shrink: 0; display: inline-flex; opacity: .85; transition: opacity .15s; }
 .club-logo:hover { opacity: 1; }
 .club-tip {
   position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
@@ -54,9 +54,9 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
   padding: 3px 8px; border-radius: 2px; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 60;
 }
 .club-logo:hover .club-tip { opacity: 1; }
-.club-ph { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; border: 1px dashed var(--line-2); }
-.club-empty { flex-shrink: 0; font-size: 12.5px; color: var(--muted); margin-left: 4px; }
-.clubbar-util { flex-shrink: 0; display: flex; gap: 14px; font-size: 12.5px; color: var(--muted); }
+.club-ph { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; border: 1px dashed var(--line-2); }
+.club-empty { flex-shrink: 0; font-size: 14px; color: var(--muted); margin-left: 4px; }
+.clubbar-util { flex-shrink: 0; display: flex; gap: 14px; font-size: 14px; color: var(--muted); }
 .clubbar-util a:hover { color: var(--text); }
 
 /* ---------- 헤더 ---------- */
@@ -66,12 +66,12 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
   backdrop-filter: saturate(140%) blur(10px);
   border-bottom: 1px solid var(--line);
 }
-.header-inner { display: flex; align-items: center; gap: 32px; height: 68px; }
-.brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.header-inner { display: flex; align-items: center; gap: 32px; height: 80px; }
+.brand { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
 .emblem { display: block; flex-shrink: 0; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-.brand-text strong { font-size: 16px; font-weight: 800; letter-spacing: -.3px; }
-.brand-text small { font-family: var(--display); font-size: 11px; color: var(--muted); font-weight: 500; letter-spacing: 1.5px; }
+.brand-text strong { font-size: 20px; font-weight: 800; letter-spacing: -.3px; }
+.brand-text small { font-family: var(--display); font-size: 13px; color: var(--muted); font-weight: 500; letter-spacing: 1.5px; }
 
 .main-nav { display: flex; align-items: center; margin-left: auto; height: 100%; }
 .nav-link {
@@ -354,6 +354,161 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
 }
 
 /* =========================================================
+   일정·결과 페이지
+   ========================================================= */
+.page-head { padding-top: 56px; padding-bottom: 32px; }
+.page-head .eyebrow { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--accent); }
+.page-head h1 { font-size: 44px; font-weight: 800; letter-spacing: -1.6px; }
+
+/* 팀 로고 필터 */
+.team-filter { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.tf-list {
+  display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+  padding: 20px 0 16px; margin: 0 -8px;
+}
+.tf-list::-webkit-scrollbar { display: none; }
+.tf-item {
+  position: relative; flex-shrink: 0; width: 104px; padding: 6px 4px 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer;
+  transition: color .15s;
+}
+.tf-logo {
+  display: grid; place-items: center; width: 60px; height: 60px;
+  filter: saturate(.55); opacity: .6; transition: filter .2s, opacity .2s, transform .2s;
+}
+.tf-name { font-size: 14px; font-weight: 700; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.tf-item::after {
+  content: ''; position: absolute; left: 22px; right: 22px; bottom: 0; height: 3px;
+  background: var(--accent); transform: scaleX(0); transition: transform .2s;
+}
+.tf-item:hover { color: var(--text); }
+.tf-item:hover .tf-logo { filter: none; opacity: 1; }
+.tf-item.is-active { color: var(--text); }
+.tf-item.is-active .tf-logo { filter: none; opacity: 1; transform: translateY(-2px); }
+.tf-item.is-active::after { transform: scaleX(1); }
+.tf-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tf-all .emblem { width: 44px; height: 51px; }
+.tf-empty { margin: 0; padding: 12px 8px; color: var(--muted); font-size: 14.5px; }
+
+/* 월 이동 */
+.mx-body { padding-top: 36px; padding-bottom: 88px; }
+.mx-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.mx-month { display: flex; align-items: center; gap: 8px; }
+.mx-month h2 { min-width: 176px; text-align: center; font-size: 26px; font-weight: 800; letter-spacing: -.6px; }
+.mx-month h2 .num { font-weight: 600; font-size: 30px; letter-spacing: 0; }
+.mx-arrow {
+  width: 44px; height: 44px; border: 1px solid var(--line-2); border-radius: 2px;
+  background: transparent; color: var(--text); font-size: 16px; cursor: pointer; transition: .15s;
+}
+.mx-arrow:hover { border-color: var(--accent); color: var(--accent); }
+.mx-today {
+  height: 44px; margin-left: 8px; padding: 0 18px; border: 1px solid var(--line-2); border-radius: 2px;
+  background: var(--card); color: var(--text); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.mx-today:hover { border-color: var(--text); }
+.mx-summary { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 14.5px; color: var(--muted); }
+.mx-summary strong { color: var(--text); }
+.mx-summary b { color: var(--accent); font-family: var(--display); font-weight: 500; font-size: 16px; }
+
+/* 경기 목록 */
+.mx-head, .mx-row { display: grid; grid-template-columns: 80px minmax(0, 1fr) 220px 96px; align-items: center; }
+.mx-head {
+  grid-template-columns: 140px 80px minmax(0, 1fr) 220px 96px;
+  padding: 12px 0; border-top: 2px solid var(--accent); border-bottom: 1px solid var(--line);
+  font-size: 13px; font-weight: 600; color: var(--muted); text-align: center;
+}
+.mx-day { display: grid; grid-template-columns: 140px minmax(0, 1fr); border-bottom: 1px solid var(--line); }
+.mx-date {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border-right: 1px solid var(--line); padding: 16px 0;
+}
+.mx-date strong { font-size: 26px; font-weight: 500; line-height: 1; }
+.mx-date span { font-size: 13px; color: var(--muted); font-weight: 600; }
+.mx-date .sat { color: #6aa8ff; }
+.mx-date .sun { color: var(--lose); }
+.mx-day.is-today .mx-date { box-shadow: inset 3px 0 0 var(--accent); }
+.mx-day.is-today .mx-date strong { color: var(--accent); }
+.mx-row { min-height: 96px; transition: background .15s; }
+.mx-row + .mx-row { border-top: 1px solid var(--line); }
+.mx-row:hover { background: var(--card); }
+.mx-time { text-align: center; font-size: 17px; color: var(--muted); }
+.mx-match { display: grid; grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr); align-items: center; padding: 14px 0; }
+.mx-team { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.mx-team.home { justify-content: flex-end; text-align: right; }
+.mx-team.home .badge { order: 2; }
+.mx-team strong { font-size: 17px; font-weight: 800; letter-spacing: -.3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mx-team.is-mine strong { color: var(--accent); }
+.mx-center { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.mx-score { font-family: var(--display); font-size: 32px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.mx-score i { font-style: normal; color: var(--muted); margin: 0 10px; position: relative; top: -2px; }
+.mx-score .is-lose { color: var(--muted); }
+.mx-vs { font-family: var(--display); font-size: 20px; font-weight: 500; color: var(--line-2); letter-spacing: 1px; line-height: 1.6; }
+.mx-st { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 2px; white-space: nowrap; }
+.st-done { background: var(--line-2); color: var(--text); }
+.mx-st.st-up { background: var(--accent); color: var(--bg); font-family: inherit; letter-spacing: 0; }
+.mx-st.st-pp { background: transparent; color: var(--lose); box-shadow: inset 0 0 0 1px var(--lose); }
+.mx-row.is-pp .mx-team { opacity: .55; }
+.mx-venue { padding: 0 12px; text-align: center; font-size: 14px; color: var(--muted); }
+.mx-extra { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding-right: 4px; }
+.mx-round { font-family: var(--display); font-size: 13px; color: var(--muted); letter-spacing: .5px; }
+.mx-res { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 12.5px; font-weight: 800; }
+.res-W { background: var(--accent); color: var(--bg); }
+.res-D { background: var(--line-2); color: var(--text); }
+.res-L { background: transparent; color: var(--lose); box-shadow: inset 0 0 0 1px var(--lose); }
+
+/* =========================================================
+   리그 순위 페이지
+   ========================================================= */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.lt-body { padding-top: 8px; padding-bottom: 88px; }
+.lt-meta { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+.lt-meta b { color: var(--accent); font-size: 16px; font-weight: 500; }
+.lt-wrap { overflow-x: auto; }
+.lt { width: 100%; border-collapse: separate; border-spacing: 0 4px; font-size: 17px; font-variant-numeric: tabular-nums; }
+.lt th {
+  padding: 10px 12px; font-size: 13.5px; font-weight: 600; color: var(--muted);
+  text-align: center; white-space: nowrap;
+}
+.lt th.c-club { text-align: left; padding-left: 4px; }
+.lt th.c-pts { color: var(--text); }
+.lt td { height: 80px; padding: 0 12px; text-align: center; background: var(--card); white-space: nowrap; transition: background .15s; }
+.lt tbody tr:hover td { background: var(--card-2); }
+.lt td.c-rank { width: 72px; box-shadow: inset 4px 0 0 var(--zone, transparent); }
+.lt-rank { position: relative; display: inline-flex; flex-direction: column; align-items: center; }
+.lt-rank b { font-size: 22px; font-weight: 500; line-height: 1; }
+.lt-mv { font-size: 9px; line-height: 1; }
+.lt-rank .lt-mv { position: absolute; left: 50%; transform: translateX(-50%); }
+.lt-rank .lt-mv.up { bottom: calc(100% + 4px); }
+.lt-rank .lt-mv.down { top: calc(100% + 4px); }
+.lt-mv.up { color: var(--accent); }
+.lt-mv.down { color: var(--lose); }
+.lt td.c-club { text-align: left; padding-left: 4px; width: 40%; }
+.lt-club { display: inline-flex; align-items: center; gap: 16px; max-width: 100%; }
+.lt-club .badge { font-size: 13px !important; }
+.lt-name { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.lt-name strong { font-size: 18px; font-weight: 700; letter-spacing: -.3px; overflow: hidden; text-overflow: ellipsis; }
+.lt-name small { font-size: 12.5px; color: var(--muted); }
+.lt-club:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.lt .num { font-family: var(--display); font-weight: 400; font-size: 19px; }
+.lt .gd.pos { color: var(--accent); }
+.lt .gd.neg { color: var(--lose); }
+.lt td.c-pts { font-weight: 600; font-size: 22px; }
+.lt tbody tr:first-child td.c-pts { color: var(--accent); }
+.lt-form { display: inline-flex; gap: 4px; }
+.fm { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 2px; font-size: 11px; font-weight: 800; }
+.fm-W { background: var(--accent); color: var(--bg); }
+.fm-D { background: var(--line-2); color: var(--text); }
+.fm-L { background: transparent; color: var(--lose); box-shadow: inset 0 0 0 1px var(--lose); }
+.fm-none { box-shadow: inset 0 0 0 1px var(--line); }
+.lt-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 20px; font-size: 13px; color: var(--muted); }
+.lt-legend { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; flex-wrap: wrap; }
+.lt-legend li { display: flex; align-items: center; gap: 8px; }
+.lt-legend i { width: 4px; height: 16px; }
+.lt-legend .lt-mv { font-size: 10px; }
+.lt-rule { margin: 0; }
+
+/* =========================================================
    운영진 화면
    ========================================================= */
 .admin-main { padding-top: 48px; padding-bottom: 80px; }
@@ -452,6 +607,23 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
   .cta-inner { grid-template-columns: 1fr; gap: 20px; }
   .cta-inner p br { display: none; }
   .admin-grid { grid-template-columns: 1fr; }
+  .page-head { padding-top: 40px; padding-bottom: 24px; }
+  .page-head h1 { font-size: 34px; }
+  .tf-item { width: 88px; }
+  .tf-logo { width: 52px; height: 52px; }
+  .tf-logo .badge { width: 46px !important; height: 46px !important; font-size: 16px !important; }
+  .mx-head { display: none; }
+  .lt .c-form { display: none; }
+  .lt td.c-club { width: auto; }
+  .mx-day { grid-template-columns: 1fr; }
+  .mx-date { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 12px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .mx-date strong { font-size: 20px; }
+  .mx-day.is-today .mx-date { box-shadow: inset 0 -2px 0 var(--accent); }
+  .mx-row { grid-template-columns: 64px minmax(0, 1fr) auto; grid-template-areas: "time match extra" "time venue extra"; padding: 6px 0 14px; }
+  .mx-time { grid-area: time; }
+  .mx-match { grid-area: match; padding: 8px 0 4px; }
+  .mx-venue { grid-area: venue; padding: 0; font-size: 13px; }
+  .mx-extra { grid-area: extra; flex-direction: column; justify-content: center; }
   .footer-inner { grid-template-columns: 1fr; }
   .footer-links { justify-content: flex-start; }
 }
@@ -459,10 +631,10 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
 @media (max-width: 560px) {
   .container { padding-left: 20px; padding-right: 20px; }
   .ticker-scroll { padding: 0 20px; }
-  .clubbar-inner { height: 44px; }
+  .clubbar-inner { height: 52px; }
   .clubbar-label, .clubbar-util { display: none; }
-  .header-inner { height: 60px; }
-  .brand-text strong { font-size: 15px; }
+  .header-inner { height: 68px; }
+  .brand-text strong { font-size: 17px; }
   .hero { height: 540px; }
   .slide { padding-bottom: 64px; }
   .s-year { display: none; }
@@ -492,4 +664,31 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
   .rec-who .badge { display: none; }
   .cta-inner h2 { font-size: 32px; }
   .form-row { grid-template-columns: 1fr; }
+  .page-head h1 { font-size: 30px; }
+  .lt { font-size: 15px; }
+  .lt th, .lt td { padding: 0 6px; }
+  .lt th { padding-top: 8px; padding-bottom: 8px; font-size: 12px; }
+  .lt td { height: 64px; }
+  .lt td.c-rank { width: 44px; }
+  .lt-rank b { font-size: 18px; }
+  .lt .c-wdl, .lt .c-g { display: none; }
+  .lt-club { gap: 10px; }
+  .lt-club .badge { width: 28px !important; height: 28px !important; font-size: 10px !important; }
+  .lt-name strong { font-size: 15px; max-width: 130px; }
+  .lt-name small { display: none; }
+  .lt .num { font-size: 16px; }
+  .lt td.c-pts { font-size: 18px; }
+  .mx-month h2 { min-width: 0; flex: 1; font-size: 20px; }
+  .mx-month h2 .num { font-size: 24px; }
+  .mx-month { width: 100%; }
+  .mx-row { grid-template-columns: 48px minmax(0, 1fr) auto; }
+  .mx-time { font-size: 14px; }
+  .mx-match { grid-template-columns: minmax(0, 1fr) 92px minmax(0, 1fr); }
+  .mx-team { flex-direction: column; gap: 6px; }
+  .mx-team.home { flex-direction: column; text-align: center; }
+  .mx-team.home .badge { order: 0; }
+  .mx-team .badge { width: 32px !important; height: 32px !important; font-size: 12px !important; }
+  .mx-team strong { font-size: 13.5px; max-width: 100%; }
+  .mx-score { font-size: 24px; }
+  .mx-score i { margin: 0 6px; }
 }

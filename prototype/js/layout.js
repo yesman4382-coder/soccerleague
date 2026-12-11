@@ -6,8 +6,8 @@
   // ready: false 인 메뉴는 아직 만들지 않은 페이지 (2단계에서 true로 변경)
   var MENU = [
     { href: 'about.html', label: '리그 소개', ready: false },
-    { href: 'matches.html', label: '일정·결과', ready: false },
-    { href: 'standings.html', label: '순위표', ready: false },
+    { href: 'matches.html', label: '일정·결과', ready: true },
+    { href: 'standings.html', label: '순위표', ready: true },
     { href: 'teams.html', label: '참가팀', ready: false },
     { href: 'players.html', label: '선수 소개', ready: false },
     { href: 'notices.html', label: '공지사항', ready: false },
@@ -49,8 +49,8 @@
     var list;
     if (teams.length) {
       list = teams.map(function (t) {
-        return '<span class="club-logo" title="' + esc(t.name + ' · ' + (t.university || '')) + '">' + badge(t, 30) +
-          '<span class="club-tip">' + esc(t.name) + '</span></span>';
+        return '<a class="club-logo" href="matches.html?team=' + encodeURIComponent(t.id) + '" title="' + esc(t.name + ' 경기 일정') + '">' + badge(t, 38) +
+          '<span class="club-tip">' + esc(t.name) + '</span></a>';
       }).join('');
     } else {
       var ph = '';
@@ -76,7 +76,7 @@
     el.className = 'site-header';
     el.innerHTML =
       '<div class="container header-inner">' +
-        '<a class="brand" href="index.html">' + emblem(34) +
+        '<a class="brand" href="index.html">' + emblem(42) +
           '<span class="brand-text"><strong>' + esc(LEAGUE.name) + '</strong><small>' + esc(LEAGUE.season) + ' SEASON</small></span>' +
         '</a>' +
         '<button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>' +

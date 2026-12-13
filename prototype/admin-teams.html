@@ -18,6 +18,10 @@
         <h1>팀 관리</h1>
       </div>
     </div>
+    <nav class="admin-tabs" aria-label="운영진 메뉴">
+      <a href="admin-teams.html" class="is-active" aria-current="page">팀 관리</a>
+      <a href="admin-album.html">앨범 관리</a>
+    </nav>
 
     <div class="alert">
       <strong>임시 운영 모드</strong> — 지금은 이 컴퓨터의 브라우저에만 저장됩니다.
@@ -56,6 +60,16 @@
             <div id="badge-preview"></div>
             <button type="button" class="btn-text" id="logo-remove" hidden>로고 삭제</button>
           </div>
+          <label>팀 단체 사진 (선택, 참가팀 페이지에 크게 표시)
+            <input type="file" name="photo_file" accept="image/*">
+          </label>
+          <div class="team-photo-preview" id="photo-preview" hidden>
+            <img alt="팀 단체 사진 미리보기">
+            <button type="button" class="btn-text danger" id="photo-remove">사진 삭제</button>
+          </div>
+          <label>각오 한마디 (선택, 사진 아래에 표시)
+            <textarea name="motto" rows="2" maxlength="120" placeholder="예: 올 시즌 무패 우승, 끝까지 달립니다!"></textarea>
+          </label>
           <label>팀 소개 (선택)
             <textarea name="intro" rows="3" maxlength="300" placeholder="팀 소개, 창단 연도, 주 훈련 장소 등"></textarea>
           </label>
@@ -75,7 +89,7 @@
         <div id="admin-team-list"></div>
 
         <div class="sample-box">
-          <p>디자인을 미리 보고 싶다면 샘플 데이터(팀 6개, 경기, 공지)를 넣어 보세요. 직접 등록한 팀은 지워지지 않습니다.</p>
+          <p>디자인을 미리 보고 싶다면 샘플 데이터(팀 6개, 경기, 공지, 앨범)를 넣어 보세요. 직접 등록한 팀은 지워지지 않습니다.</p>
           <button type="button" class="btn btn-line" id="sample-load">샘플 데이터 넣기</button>
           <button type="button" class="btn btn-line" id="sample-clear">샘플 데이터 지우기</button>
         </div>

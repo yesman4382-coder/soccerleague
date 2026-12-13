@@ -14,7 +14,7 @@
   };
 
   function emptyData() {
-    return { teams: [], matches: [], notices: [] };
+    return { teams: [], matches: [], notices: [], albums: [] };
   }
 
   function load() {
@@ -22,14 +22,19 @@
       var d = JSON.parse(localStorage.getItem(KEY));
       if (!d) return emptyData();
       var e = emptyData();
-      return { teams: d.teams || e.teams, matches: d.matches || e.matches, notices: d.notices || e.notices };
+      return { teams: d.teams || e.teams, matches: d.matches || e.matches, notices: d.notices || e.notices, albums: d.albums || e.albums };
     } catch (err) {
       return emptyData();
     }
   }
 
   function save(d) {
-    localStorage.setItem(KEY, JSON.stringify(d));
+    try {
+      localStorage.setItem(KEY, JSON.stringify(d));
+    } catch (err) {
+      // 브라우저 저장 공간(약 5MB)이 가득 찬 경우
+      throw new Error('저장 공간이 부족합니다. 사진 수를 줄이거나 오래된 앨범을 지운 뒤 다시 시도하세요. (Supabase 연결 후에는 이 제한이 없어집니다)');
+    }
   }
 
   function uid() {
@@ -59,6 +64,9 @@
     ].map(function (x) {
       return Object.assign(x, { id: uid(), sample: true, logo: '', intro: '샘플 팀입니다.', created_at: new Date().toISOString() });
     });
+    var mottos = ['올 시즌 무패 우승, 끝까지 달립니다!', '한 골 한 골에 학교의 자존심을 걸겠습니다.', '작년의 아쉬움은 잊고, 올해는 정상에 서겠습니다.',
+      '즐겁게, 그러나 누구보다 치열하게!', '팀워크로 증명하겠습니다. 끝까지 지켜봐 주세요.', '모든 경기를 결승처럼 뛰겠습니다.'];
+    t.forEach(function (x, i) { x.motto = mottos[i % mottos.length]; x.photo = samplePhoto(101 + i * 17, x.color_primary); });
 
     function day(offset, hour) {
       var d = new Date();
@@ -94,7 +102,60 @@
       { title: '[샘플] 3라운드 경기 일정 변경 안내', body: '샘플 공지입니다.', pinned: false, created_at: day(-8, 10) },
       { title: '[샘플] 경기장 이용 수칙 안내', body: '샘플 공지입니다.', pinned: false, created_at: day(-2, 10) }
     ].map(function (x) { return Object.assign(x, { id: uid(), sample: true }); });
-    return { teams: t, matches: m, notices: n };
+    return { teams: t, matches: m, notices: n, albums: sampleAlbums(day) };
+  }
+
+  /* ---------- 샘플 앨범: 실제 사진 대신 쓰는 경기장 분위기 그림 (SVG) ---------- */
+  function samplePhoto(seed, tint) {
+    var r = function (n) { seed = (seed * 9301 + 49297) % 233280; return seed / 233280 * n; };
+    var hz = 400 + Math.round(r(120));                 // 지평선 높이
+    var l1 = 180 + Math.round(r(400)), l2 = 1000 + Math.round(r(400));
+    var stripes = '';
+    for (var i = 0; i < 10; i++) {
+      var bx = -700 + i * 300, tx = 200 + i * 120;
+      stripes += '<path d="M' + bx + ' 1000L' + (bx + 300) + ' 1000L' + (tx + 120) + ' ' + hz + 'L' + tx + ' ' + hz + 'Z" fill="' + (i % 2 ? '#1f5a33' : '#246a3b') + '"/>';
+    }
+    var crowd = '';
+    for (var k = 0; k < 140; k++) {
+      crowd += '<circle cx="' + Math.round(r(1600)) + '" cy="' + Math.round(hz - 30 - r(hz - 200)) + '" r="' + (1 + r(2.5)).toFixed(1) + '" fill="#fff" opacity="' + (0.08 + r(0.3)).toFixed(2) + '"/>';
+    }
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">' +
+      '<defs>' +
+        '<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05070a"/><stop offset="1" stop-color="' + tint + '" stop-opacity=".55"/></linearGradient>' +
+        '<radialGradient id="glow"><stop offset="0" stop-color="#fffbe6"/><stop offset=".25" stop-color="#fff3c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="vig" cx=".5" cy=".55" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>' +
+        '<linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".5" stop-color="#000" stop-opacity="0"/></linearGradient>' +
+      '</defs>' +
+      '<rect width="1600" height="1000" fill="url(#sky)"/>' +
+      '<rect y="' + (hz - 190) + '" width="1600" height="190" fill="' + tint + '" opacity=".22"/>' + crowd +
+      stripes +
+      '<path d="M200 ' + hz + 'L1400 ' + hz + 'L2300 1000L-700 1000Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4"/>' +
+      '<ellipse cx="800" cy="' + (hz + (1000 - hz) * 0.55) + '" rx="260" ry="' + Math.round((1000 - hz) * 0.16) + '" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="4"/>' +
+      '<rect y="' + hz + '" width="1600" height="' + (1000 - hz) + '" fill="url(#grass)"/>' +
+      '<circle cx="' + l1 + '" cy="90" r="260" fill="url(#glow)"/><circle cx="' + l2 + '" cy="110" r="300" fill="url(#glow)"/>' +
+      '<rect width="1600" height="1000" fill="url(#vig)"/>' +
+      '<text x="1560" y="960" text-anchor="end" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="#fff" fill-opacity=".35">SAMPLE</text>' +
+    '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  function sampleAlbums(day) {
+    var caps = ['킥오프 직전 양 팀 선수 입장', '전반 초반 치열한 중원 싸움', '선제골 직후 세리머니', '하프타임 작전 회의',
+      '후반 결정적인 슈팅 장면', '경기 종료 후 서로에게 인사', '응원석 분위기', '경기 후 단체 사진'];
+    var tints = ['#1e4fd8', '#d62839', '#1f8a4c', '#6a3fb5', '#f07d16'];
+    var list = [
+      ['3라운드 현장 스케치', '블루윙스 vs 오렌지FC, 레드불스 vs 그린포레스트', -7, 6],
+      ['2라운드 하이라이트', '경북대 대운동장에서 열린 2라운드 경기 모음', -14, 5],
+      ['개막전, 첫 휘슬이 울리던 날', '2027 시즌 개막 라운드 현장', -21, 7],
+      ['2027 시즌 미디어데이', '참가팀 주장들과 함께한 시즌 개막 행사', -28, 4]
+    ];
+    return list.map(function (a, ai) {
+      var photos = [];
+      for (var i = 0; i < a[3]; i++) {
+        photos.push({ id: uid(), src: samplePhoto(ai * 37 + i * 11 + 3, tints[(ai + i) % tints.length]), caption: caps[(i + ai) % caps.length] });
+      }
+      return { id: uid(), sample: true, title: a[0], description: a[1], date: day(a[2], 12), photos: photos, cover_id: photos[0].id, created_at: new Date().toISOString() };
+    });
   }
 
   window.Store = {
@@ -134,17 +195,60 @@
       });
     },
 
+    /* 앨범 (최신 날짜순) */
+    getAlbums: function () {
+      return load().albums.filter(function (a) { return a.photos && a.photos.length; }).sort(function (a, b) {
+        return a.date < b.date ? 1 : a.date > b.date ? -1 : (a.created_at < b.created_at ? 1 : -1);
+      });
+    },
+    getAlbum: function (id) {
+      return load().albums.find(function (a) { return a.id === id; }) || null;
+    },
+    saveAlbum: function (album) {
+      var d = load();
+      (album.photos || []).forEach(function (p) { if (!p.id) p.id = uid(); });
+      if (album.photos && album.photos.length && !album.photos.some(function (p) { return p.id === album.cover_id; })) {
+        album.cover_id = album.photos[0].id;
+      }
+      var saved = upsert(d.albums, album);
+      save(d);
+      return saved;
+    },
+    deleteAlbum: function (id) {
+      var d = load();
+      d.albums = d.albums.filter(function (a) { return a.id !== id; });
+      save(d);
+    },
+    // 저장 공간 사용량 (대략, MB)
+    usageMB: function () {
+      return ((localStorage.getItem(KEY) || '').length * 2) / 1024 / 1024;
+    },
+
     /* 샘플 데이터 */
     hasSample: function () {
       var d = load();
-      return d.teams.some(function (x) { return x.sample; });
+      return d.teams.some(function (x) { return x.sample; }) || d.albums.some(function (x) { return x.sample; });
     },
+    sampleComplete: function () {
+      var d = load();
+      return d.teams.some(function (x) { return x.sample && x.photo; }) && d.albums.some(function (x) { return x.sample; });
+    },
+    // 빠진 샘플만 채워 넣음 (이전에 팀 샘플만 넣었다면 앨범 샘플만 추가)
     loadSample: function () {
       var d = load();
       var s = sampleData();
-      d.teams = d.teams.concat(s.teams);
-      d.matches = d.matches.concat(s.matches);
-      d.notices = d.notices.concat(s.notices);
+      // 예전에 넣은 샘플 팀에 사진·각오가 없으면 채워 줌
+      d.teams.forEach(function (x) {
+        if (!x.sample) return;
+        var twin = s.teams.find(function (y) { return y.name === x.name; });
+        if (twin) { if (!x.motto) x.motto = twin.motto; if (!x.photo) x.photo = twin.photo; }
+      });
+      if (!d.teams.some(function (x) { return x.sample; })) {
+        d.teams = d.teams.concat(s.teams);
+        d.matches = d.matches.concat(s.matches);
+        d.notices = d.notices.concat(s.notices);
+      }
+      if (!d.albums.some(function (x) { return x.sample; })) d.albums = d.albums.concat(s.albums);
       save(d);
     },
     clearSample: function () {
@@ -153,6 +257,7 @@
       d.teams = d.teams.filter(real);
       d.matches = d.matches.filter(real);
       d.notices = d.notices.filter(real);
+      d.albums = d.albums.filter(real);
       save(d);
     }
   };

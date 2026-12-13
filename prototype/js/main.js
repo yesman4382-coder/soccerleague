@@ -4,6 +4,7 @@
   var teams = Store.getTeams();
   var matches = Store.getMatches();
   var notices = Store.getNotices();
+  var albums = Store.getAlbums();
   var teamById = {};
   teams.forEach(function (t) { teamById[t.id] = t; });
 
@@ -58,6 +59,42 @@
       '</div>');
   }
 
+  /* 리그 앨범 패널 (첫 화면 오른쪽) */
+  function albumPanel() {
+    if (!albums.length) {
+      return '<div class="s-album is-empty">' +
+        '<div class="sa-empty">' +
+          '<span class="sa-empty-icon">' + Gallery.ICON_CAM.replace(/16/g, '28') + '</span>' +
+          '<strong>리그 앨범</strong>' +
+          '<p>경기 현장 사진이 곧 이곳에 올라옵니다.</p>' +
+        '</div>' +
+      '</div>';
+    }
+    var a = albums[0];
+    var side = albums.slice(0, 4);
+    return '<div class="s-album">' +
+      '<button type="button" class="sa-feature" data-album="' + esc(a.id) + '" aria-label="' + esc(a.title) + ' 앨범 보기">' +
+        '<img src="' + esc(Gallery.cover(a)) + '" alt="">' +
+        '<span class="sa-shade"></span>' +
+        '<span class="sa-count">' + Gallery.ICON_CAM + '<b class="num">' + a.photos.length + '</b></span>' +
+        '<span class="sa-cap">' +
+          '<span class="sa-tag">최신 앨범</span>' +
+          '<strong>' + esc(a.title) + '</strong>' +
+          '<small>' + Gallery.dateText(a.date) + ' · 사진 ' + a.photos.length + '장</small>' +
+        '</span>' +
+      '</button>' +
+      '<div class="sa-side">' +
+        '<div class="sa-head"><h3>리그 앨범</h3><a href="album.html" class="link-arrow">전체</a></div>' +
+        '<ul class="sa-list">' + side.map(function (x, i) {
+          return '<li><button type="button" class="sa-item' + (i === 0 ? ' is-active' : '') + '" data-album="' + esc(x.id) + '">' +
+            '<span class="sa-thumb"><img src="' + esc(Gallery.cover(x)) + '" alt="" loading="lazy"></span>' +
+            '<span class="sa-text"><strong>' + esc(x.title) + '</strong><small>' + Gallery.dateText(x.date) + ' · ' + x.photos.length + '장</small></span>' +
+          '</button></li>';
+        }).join('') + '</ul>' +
+      '</div>' +
+    '</div>';
+  }
+
   var slides = [];
 
   // (1) 시즌 대표 화면 — 항상 표시
@@ -65,13 +102,13 @@
     '<div class="slide-copy">' +
       '<p class="s-label">' + esc(LEAGUE.season) + ' 시즌<span>' + esc(LEAGUE.region) + '</span></p>' +
       '<h1>' + esc(LEAGUE.name).replace(' 축구리그', '<br>축구리그') + '</h1>' +
-      '<p class="s-desc">대구·경산권 대학생들이 함께 만드는 아마추어 축구 리그.<br>모든 경기의 결과와 순위를 가장 빠르게 확인하세요.</p>' +
+      '<p class="s-desc">대구·경산권 대학생들이 함께 만드는 아마추어 축구 리그. <br>모든 경기의 결과와 순위를 가장 빠르게 확인하세요.</p>' +
       '<div class="s-actions">' +
         '<a class="btn btn-accent" href="matches.html">경기 일정 <span aria-hidden="true">→</span></a>' +
         '<a class="btn btn-outline" href="standings.html">리그 순위</a>' +
       '</div>' +
     '</div>' +
-    '<div class="s-year" aria-hidden="true">' + esc(LEAGUE.season.slice(-2)) + '</div>'));
+    albumPanel()));
 
   // (2) 다음 경기, (3) 최근 결과
   if (upcoming.length) slides.push(matchSlide(upcoming[0], 'next'));
@@ -82,18 +119,27 @@
     '<div class="slide-copy">' +
       '<p class="s-label">' + (teams.length ? '참가팀' : '참가팀 모집') + '<span>' + esc(LEAGUE.season) + ' 시즌</span></p>' +
       '<h2 class="s-title">' + (teams.length
-        ? '<b>' + teams.length + '</b>개 팀,<br>한 시즌의 승부'
+        ? '각 대학<br>별들의 전쟁'
         : '함께 뛸 팀을<br>찾습니다') + '</h2>' +
       '<p class="s-desc">' + (teams.length
-        ? '대구·경산권 대학 축구팀들이 한 시즌 동안 리그를 치릅니다.'
+        ? '대구·경산권 축구 최강이 되어보세요!'
         : '대구·경산권 대학 축구팀이라면 누구나 참가할 수 있습니다.') + '</p>' +
-      '<div class="s-actions"><a class="btn btn-accent is-soon" href="#" onclick="return false" title="준비 중">' +
-        (teams.length ? '참가팀 보기' : '참가신청') + ' <span aria-hidden="true">→</span></a></div>' +
+      '<div class="s-actions">' + (teams.length
+        ? '<a class="btn btn-accent" href="teams.html">참가팀 보기 <span aria-hidden="true">→</span></a>'
+        : '<a class="btn btn-accent is-soon" href="#" onclick="return false" title="준비 중">참가신청 <span aria-hidden="true">→</span></a>') + '</div>' +
     '</div>' +
     (teams.length
-      ? '<ul class="s-clubs">' + teams.slice(0, 12).map(function (t) {
-          return '<li>' + badge(t, 44) + '<span>' + esc(t.name) + '</span></li>';
-        }).join('') + '</ul>'
+      ? '<div class="s-orbit" aria-roledescription="carousel" aria-label="참가팀 소개">' +
+          '<div class="so-stage">' + teams.map(function (t, i) {
+            return '<button type="button" class="so-item" data-i="' + i + '" tabindex="-1" aria-label="' + esc(t.name) + '">' + badge(t, 168) + '</button>';
+          }).join('') + '</div>' +
+          (teams.length > 1
+            ? '<button type="button" class="so-arrow prev" aria-label="이전 팀">←</button>' +
+              '<button type="button" class="so-arrow next" aria-label="다음 팀">→</button>'
+            : '') +
+          '<div class="so-info" aria-live="polite"><strong></strong><small></small></div>' +
+          (teams.length > 1 ? '<div class="so-dots" aria-hidden="true">' + teams.map(function () { return '<i></i>'; }).join('') + '</div>' : '') +
+        '</div>'
       : '')));
 
   var track = document.getElementById('hero-track');
@@ -101,8 +147,10 @@
   var count = document.getElementById('hero-count');
   var hero = document.querySelector('.hero');
   track.innerHTML = slides.join('');
-  segs.innerHTML = slides.map(function (_, i) {
-    return '<button type="button" aria-label="' + (i + 1) + '번 슬라이드"><i></i></button>';
+  segs.innerHTML = slides.map(function (html, i) {
+    // 참가팀 화면은 팀이 한 바퀴 돌 수 있도록 더 오래 보여줌 (최대 24초)
+    var dur = html.indexOf('slide-recruit') > -1 && teams.length > 2 ? Math.min(24, Math.max(7, teams.length * 2.6)) : 7;
+    return '<button type="button" aria-label="' + (i + 1) + '번 슬라이드" style="--dur:' + dur + 's"><i></i></button>';
   }).join('');
 
   var slideEls = track.children, segEls = segs.children, cur = 0;
@@ -141,6 +189,99 @@
     touchX = null;
   });
   if (slideEls.length < 2) hero.classList.add('single');
+
+  /* 참가팀 회전 소개: 가운데 팀이 크게, 양옆 팀은 작아지며 위로 휘어짐. 시간이 지나면 자동으로 다음 팀 */
+  var orbit = track.querySelector('.s-orbit');
+  if (orbit) {
+    var items = orbit.querySelectorAll('.so-item');
+    var dots = orbit.querySelectorAll('.so-dots i');
+    var infoName = orbit.querySelector('.so-info strong');
+    var infoUniv = orbit.querySelector('.so-info small');
+    var n = items.length, at = 0, orbitTimer = null;
+    // 가운데에서 몇 칸 떨어졌는지에 따른 위치·크기 (0 = 가운데)
+    var X = [0, 1, 1.78, 2.4], LIFT = [0, 22, 58, 100], SCALE = [1, .66, .48, .34], ALPHA = [1, .8, .45, .18];
+
+    var place = function () {
+      for (var i = 0; i < n; i++) {
+        var d = i - at;
+        if (d > n / 2) d -= n;
+        if (d < -n / 2) d += n;
+        var a = Math.abs(d), k = Math.min(a, 3), side = d < 0 ? -1 : 1;
+        var el = items[i];
+        el.style.transform = 'translate(calc(-50% + ' + (side * X[k]) + ' * var(--so-gap)), ' + (-LIFT[k]) + 'px) scale(' + SCALE[k] + ')';
+        el.style.opacity = a > 3 ? 0 : ALPHA[k];
+        el.style.zIndex = 10 - a;
+        el.classList.toggle('is-center', a === 0);
+        el.style.pointerEvents = a > 3 ? 'none' : '';
+      }
+      dots.forEach(function (dt, i) { dt.classList.toggle('is-on', i === at); });
+      var t = teams[at];
+      orbit.querySelector('.so-info').classList.remove('is-in');
+      void orbit.offsetWidth;
+      orbit.querySelector('.so-info').classList.add('is-in');
+      infoName.textContent = t.name;
+      infoUniv.textContent = t.university || '';
+    };
+    var turn = function (step) { at = (at + step + n) % n; place(); };
+    var startOrbit = function () { stopOrbit(); if (n > 1) orbitTimer = setInterval(function () { turn(1); }, 2600); };
+    var stopOrbit = function () { clearInterval(orbitTimer); orbitTimer = null; };
+
+    orbit.addEventListener('click', function (e) {
+      var arrow = e.target.closest('.so-arrow');
+      if (arrow) { turn(arrow.classList.contains('prev') ? -1 : 1); startOrbit(); return; }
+      var it = e.target.closest('.so-item');
+      if (!it) return;
+      var i = Number(it.getAttribute('data-i'));
+      location.href = 'teams.html?team=' + encodeURIComponent(teams[i].id); // 팀을 누르면 참가팀 페이지로
+    });
+    // 팀 로고 위에 마우스를 올리면 잠시 멈춤
+    orbit.addEventListener('mouseenter', stopOrbit);
+    orbit.addEventListener('mouseleave', startOrbit);
+    var ox = null;
+    orbit.addEventListener('touchstart', function (e) { ox = e.touches[0].clientX; e.stopPropagation(); }, { passive: true });
+    orbit.addEventListener('touchend', function (e) {
+      e.stopPropagation(); // 메인 슬라이드가 같이 넘어가지 않도록
+      if (ox == null) return;
+      var dx = e.changedTouches[0].clientX - ox;
+      if (Math.abs(dx) > 40) { turn(dx < 0 ? 1 : -1); startOrbit(); }
+      ox = null;
+    });
+    place();
+    startOrbit();
+  }
+
+  // 앨범 패널: 목록에 마우스를 올리면 큰 사진이 바뀌고, 누르면 사진 보기 창이 열림
+  var albumById = {};
+  albums.forEach(function (x) { albumById[x.id] = x; });
+  var panel = track.querySelector('.s-album');
+  if (panel && albums.length) {
+    var feat = panel.querySelector('.sa-feature');
+    var showFeature = function (id) {
+      var x = albumById[id];
+      if (!x || feat.getAttribute('data-album') === id) return;
+      feat.setAttribute('data-album', id);
+      feat.setAttribute('aria-label', x.title + ' 앨범 보기');
+      feat.querySelector('img').src = Gallery.cover(x);
+      feat.querySelector('.sa-count b').textContent = x.photos.length;
+      feat.querySelector('.sa-tag').textContent = x === albums[0] ? '최신 앨범' : '앨범';
+      feat.querySelector('.sa-cap strong').textContent = x.title;
+      feat.querySelector('.sa-cap small').textContent = Gallery.dateText(x.date) + ' · 사진 ' + x.photos.length + '장';
+      feat.classList.remove('is-swap'); void feat.offsetWidth; feat.classList.add('is-swap');
+      panel.querySelectorAll('.sa-item').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-album') === id); });
+    };
+    panel.addEventListener('mouseover', function (e) {
+      var b = e.target.closest('.sa-item');
+      if (b) showFeature(b.getAttribute('data-album'));
+    });
+    panel.addEventListener('focusin', function (e) {
+      var b = e.target.closest('.sa-item');
+      if (b) showFeature(b.getAttribute('data-album'));
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-album]');
+    if (b && albumById[b.getAttribute('data-album')]) Gallery.open(albumById[b.getAttribute('data-album')], 0);
+  });
   var startAt = /slide=(\d+)/.exec(location.hash);
   go(startAt ? Number(startAt[1]) - 1 : 0);
 
@@ -263,6 +404,19 @@
       '</tbody></table>' +
       '<p class="sw-note">승점 › 골득실 › 다득점 › 맞대결 › 페어플레이</p>'
     : empty('참가팀이 등록되면 순위표가 표시됩니다.');
+
+  /* 리그 앨범 (태블릿·휴대폰에서는 첫 화면 대신 본문에 표시) */
+  var homeAlbum = document.getElementById('home-album');
+  if (homeAlbum) {
+    homeAlbum.innerHTML = albums.length
+      ? '<div class="ha-scroll">' + albums.slice(0, 8).map(function (x) {
+          return '<button type="button" class="ha-card" data-album="' + esc(x.id) + '">' +
+            '<span class="ha-img"><img src="' + esc(Gallery.cover(x)) + '" alt="" loading="lazy"><span class="sa-count">' + Gallery.ICON_CAM + '<b class="num">' + x.photos.length + '</b></span></span>' +
+            '<strong>' + esc(x.title) + '</strong><small>' + Gallery.dateText(x.date) + '</small>' +
+          '</button>';
+        }).join('') + '</div>'
+      : empty('경기 현장 사진이 곧 이곳에 올라옵니다.');
+  }
 
   /* 참가신청 배너 */
   document.getElementById('cta-title').innerHTML = teams.length

@@ -4,6 +4,31 @@
   var form = document.getElementById('team-form');
   var errorEl = document.getElementById('form-error');
   var logoData = ''; // 현재 폼의 로고 (data URL)
+  var photoData = ''; // 현재 폼의 팀 단체 사진 (data URL)
+
+  function updatePhoto() {
+    var box = document.getElementById('photo-preview');
+    box.hidden = !photoData;
+    box.querySelector('img').src = photoData || '';
+  }
+
+  // 단체 사진은 긴 변 1600px JPEG 로 줄여서 저장
+  function resizePhoto(file, cb) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        cb(c.toDataURL('image/jpeg', 0.8));
+      };
+      img.onerror = function () { cb(null); };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
 
   function field(name) { return form.elements[name]; }
 
@@ -46,6 +71,8 @@
     form.reset();
     field('id').value = '';
     logoData = '';
+    photoData = '';
+    updatePhoto();
     errorEl.textContent = '';
     document.getElementById('form-title').textContent = '새 팀 등록';
     document.getElementById('submit-btn').textContent = '등록하기';
@@ -63,6 +90,10 @@
     field('color_primary').value = t.color_primary || '#2B302C';
     field('color_secondary').value = t.color_secondary || '#F4F5F0';
     field('intro').value = t.intro || '';
+    field('motto').value = t.motto || '';
+    field('photo_file').value = '';
+    photoData = t.photo || '';
+    updatePhoto();
     field('logo_file').value = '';
     logoData = t.logo || '';
     errorEl.textContent = '';
@@ -117,6 +148,23 @@
     updatePreview();
   });
 
+  field('photo_file').addEventListener('change', function () {
+    var f = this.files[0];
+    if (!f) return;
+    if (f.size > 15 * 1024 * 1024) { errorEl.textContent = '사진은 15MB 이하만 올릴 수 있습니다.'; this.value = ''; return; }
+    resizePhoto(f, function (data) {
+      if (!data) { errorEl.textContent = '사진을 읽을 수 없습니다. 다른 파일을 선택하세요.'; return; }
+      photoData = data;
+      errorEl.textContent = '';
+      updatePhoto();
+    });
+  });
+  document.getElementById('photo-remove').addEventListener('click', function () {
+    photoData = '';
+    field('photo_file').value = '';
+    updatePhoto();
+  });
+
   document.getElementById('cancel-btn').addEventListener('click', resetForm);
 
   form.addEventListener('submit', function (e) {
@@ -132,7 +180,9 @@
       color_primary: field('color_primary').value,
       color_secondary: field('color_secondary').value,
       logo: logoData,
-      intro: field('intro').value.trim()
+      intro: field('intro').value.trim(),
+      motto: field('motto').value.trim(),
+      photo: photoData
     };
     var id = field('id').value;
     if (id) team.id = id;
@@ -164,14 +214,14 @@
   });
 
   document.getElementById('sample-load').addEventListener('click', function () {
-    if (Store.hasSample()) { alert('샘플 데이터가 이미 들어 있습니다.'); return; }
+    if (Store.sampleComplete()) { alert('샘플 데이터가 이미 들어 있습니다.'); return; }
     Store.loadSample();
     renderList();
     alert('샘플 데이터를 넣었습니다. 메인 페이지에서 확인해 보세요.');
   });
 
   document.getElementById('sample-clear').addEventListener('click', function () {
-    if (!confirm('샘플 팀·경기·공지를 모두 지울까요? 직접 등록한 팀은 그대로 남습니다.')) return;
+    if (!confirm('샘플 팀·경기·공지·앨범을 모두 지울까요? 직접 등록한 팀은 그대로 남습니다.')) return;
     Store.clearSample();
     renderList();
   });

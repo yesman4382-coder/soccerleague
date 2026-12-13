@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>참가팀 | 대경 대학 축구리그</title>
+  <meta name="description" content="대경 대학 축구리그 참가팀 소개">
+  <meta name="theme-color" content="#0D0F0E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="teams-page">
+  <header id="site-header"></header>
+
+  <main>
+    <div class="container page-head">
+      <p class="eyebrow">2027 시즌</p>
+      <h1>참가팀</h1>
+    </div>
+
+    <!-- 팀 고르기 -->
+    <section class="team-filter" aria-label="팀 선택">
+      <div class="container">
+        <div class="tf-list" id="team-picker" role="tablist"></div>
+      </div>
+    </section>
+
+    <div class="container tp-body">
+      <div id="team-profile" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/standings.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/teams.js"></script>
+</body>
+</html>

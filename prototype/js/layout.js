@@ -8,8 +8,8 @@
     { href: 'about.html', label: '리그 소개', ready: false },
     { href: 'matches.html', label: '일정·결과', ready: true },
     { href: 'standings.html', label: '순위표', ready: true },
-    { href: 'teams.html', label: '참가팀', ready: false },
-    { href: 'players.html', label: '선수 소개', ready: false },
+    { href: 'teams.html', label: '참가팀', ready: true },
+    { href: 'album.html', label: '앨범', ready: true },
     { href: 'notices.html', label: '공지사항', ready: false },
     { href: 'apply.html', label: '문의·참가신청', ready: false }
   ];
@@ -49,7 +49,7 @@
     var list;
     if (teams.length) {
       list = teams.map(function (t) {
-        return '<a class="club-logo" href="matches.html?team=' + encodeURIComponent(t.id) + '" title="' + esc(t.name + ' 경기 일정') + '">' + badge(t, 38) +
+        return '<a class="club-logo" href="teams.html?team=' + encodeURIComponent(t.id) + '" title="' + esc(t.name + ' 팀 소개') + '">' + badge(t, 38) +
           '<span class="club-tip">' + esc(t.name) + '</span></a>';
       }).join('');
     } else {
@@ -60,7 +60,7 @@
     header.insertAdjacentHTML('beforebegin',
       '<div class="clubbar">' +
         '<div class="container clubbar-inner">' +
-          '<span class="clubbar-label">참가팀</span>' +
+          '<a class="clubbar-label" href="teams.html">참가팀</a>' +
           '<div class="clubbar-list">' + list + '</div>' +
           '<div class="clubbar-util">' +
             '<a href="admin-teams.html">운영진</a>' +

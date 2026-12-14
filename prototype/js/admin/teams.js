@@ -228,4 +228,15 @@
 
   updatePreview();
   renderList();
+
+  // 신청 관리에서 [참가팀으로 등록]을 누르고 온 경우: 팀명·대학을 미리 채워 둠
+  var pre = new URLSearchParams(location.search);
+  if (pre.get('name')) {
+    field('name').value = pre.get('name');
+    field('university').value = pre.get('univ') || '';
+    updatePreview();
+    errorEl.textContent = '';
+    document.getElementById('form-title').textContent = '새 팀 등록 (참가신청에서 가져옴)';
+    field('short_name').focus();
+  }
 })();

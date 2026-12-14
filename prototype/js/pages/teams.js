@@ -53,7 +53,7 @@
               '<div><dt>전적</dt><dd class="num">' + r.w + '-' + r.d + '-' + r.l + '</dd></div>' +
             '</dl>' : '') +
           (nm ? '<p class="tp-next"><span>다음 경기</span>' + UI.formatShort(nm.date) + ' vs ' + esc(opp ? opp.name : '미정') + '</p>' : '') +
-          '<a class="btn btn-line tp-sched" href="matches.html?team=' + encodeURIComponent(t.id) + '">경기 일정 보기 <span aria-hidden="true">→</span></a>' +
+          '<a class="btn btn-line tp-sched" href="' + UI.page('matches.html') + '?team=' + encodeURIComponent(t.id) + '">경기 일정 보기 <span aria-hidden="true">→</span></a>' +
         '</div>' +
         // 오른쪽: 팀 단체 사진 + 각오
         '<div class="tp-main">' +

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>공지 관리 · 운영진 | 대경 대학 축구리그</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>try{if(localStorage.getItem('dgleague_theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body class="admin">
+  <header id="site-header"></header>
+
+  <main class="container admin-main">
+    <div class="admin-title">
+      <div>
+        <p class="eyebrow">운영진</p>
+        <h1>공지 관리</h1>
+      </div>
+    </div>
+    <nav class="admin-tabs" aria-label="운영진 메뉴">
+      <a href="admin-teams.html">팀 관리</a>
+      <a href="admin-album.html">앨범 관리</a>
+      <a href="admin-notices.html" class="is-active" aria-current="page">공지 관리</a>
+      <a href="admin-applications.html">신청 관리</a>
+    </nav>
+
+    <div class="alert">
+      <strong>임시 운영 모드</strong> — 지금은 이 컴퓨터의 브라우저에만 저장됩니다. Supabase 연결 후에는 모든 방문자에게 보입니다.
+    </div>
+
+    <div class="admin-grid notice-admin">
+      <!-- 글쓰기 -->
+      <section class="card">
+        <div class="card-head"><h2 id="form-title">새 공지 쓰기</h2></div>
+        <form id="notice-form" class="form" novalidate>
+          <input type="hidden" name="id">
+          <label><span>제목 <em>*</em></span>
+            <input name="title" required maxlength="80" placeholder="예: 4라운드 경기 일정 안내">
+          </label>
+          <label><span>내용 <em>*</em></span>
+            <textarea name="body" rows="14" maxlength="5000" placeholder="공지 내용을 입력하세요. 줄바꿈은 그대로 보입니다. 링크(https://...)는 자동으로 연결됩니다."></textarea>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="pinned">
+            <span>중요 공지로 상단 고정</span>
+          </label>
+          <p class="form-error" id="form-error" role="alert"></p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-accent" id="submit-btn">등록하기</button>
+            <button type="button" class="btn btn-line" id="cancel-btn" hidden>취소</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 등록된 공지 -->
+      <section class="card">
+        <div class="card-head">
+          <h2>등록된 공지 <span class="count" id="notice-count"></span></h2>
+          <a class="link-arrow" href="notices.html">공지사항 페이지</a>
+        </div>
+        <div id="admin-notice-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../js/common/store.js"></script>
+  <script src="../js/common/layout.js"></script>
+  <script src="../js/admin/notices.js"></script>
+</body>
+</html>

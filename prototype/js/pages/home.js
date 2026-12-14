@@ -84,7 +84,7 @@
         '</span>' +
       '</button>' +
       '<div class="sa-side">' +
-        '<div class="sa-head"><h3>리그 앨범</h3><a href="album.html" class="link-arrow">전체</a></div>' +
+        '<div class="sa-head"><h3>리그 앨범</h3><a href="' + UI.page('album.html') + '" class="link-arrow">전체</a></div>' +
         '<ul class="sa-list">' + side.map(function (x, i) {
           return '<li><button type="button" class="sa-item' + (i === 0 ? ' is-active' : '') + '" data-album="' + esc(x.id) + '">' +
             '<span class="sa-thumb"><img src="' + esc(Gallery.cover(x)) + '" alt="" loading="lazy"></span>' +
@@ -104,8 +104,8 @@
       '<h1>' + esc(LEAGUE.name).replace(' 축구리그', '<br>축구리그') + '</h1>' +
       '<p class="s-desc">대구·경산권 대학생들이 함께 만드는 아마추어 축구 리그. <br>모든 경기의 결과와 순위를 가장 빠르게 확인하세요.</p>' +
       '<div class="s-actions">' +
-        '<a class="btn btn-accent" href="matches.html">경기 일정 <span aria-hidden="true">→</span></a>' +
-        '<a class="btn btn-outline" href="standings.html">리그 순위</a>' +
+        '<a class="btn btn-accent" href="' + UI.page('matches.html') + '">경기 일정 <span aria-hidden="true">→</span></a>' +
+        '<a class="btn btn-outline" href="' + UI.page('standings.html') + '">리그 순위</a>' +
       '</div>' +
     '</div>' +
     albumPanel()));
@@ -125,8 +125,8 @@
         ? '대구·경산권 축구 최강이 되어보세요!'
         : '대구·경산권 대학 축구팀이라면 누구나 참가할 수 있습니다.') + '</p>' +
       '<div class="s-actions">' + (teams.length
-        ? '<a class="btn btn-accent" href="teams.html">참가팀 보기 <span aria-hidden="true">→</span></a>'
-        : '<a class="btn btn-accent is-soon" href="#" onclick="return false" title="준비 중">참가신청 <span aria-hidden="true">→</span></a>') + '</div>' +
+        ? '<a class="btn btn-accent" href="' + UI.page('teams.html') + '">참가팀 보기 <span aria-hidden="true">→</span></a>'
+        : '<a class="btn btn-accent" href="' + UI.page('apply.html') + '">참가신청 <span aria-hidden="true">→</span></a>') + '</div>' +
     '</div>' +
     (teams.length
       ? '<div class="s-orbit" aria-roledescription="carousel" aria-label="참가팀 소개">' +
@@ -232,7 +232,7 @@
       var it = e.target.closest('.so-item');
       if (!it) return;
       var i = Number(it.getAttribute('data-i'));
-      location.href = 'teams.html?team=' + encodeURIComponent(teams[i].id); // 팀을 누르면 참가팀 페이지로
+      location.href = UI.page('teams.html') + '?team=' + encodeURIComponent(teams[i].id); // 팀을 누르면 참가팀 페이지로
     });
     // 팀 로고 위에 마우스를 올리면 잠시 멈춤
     orbit.addEventListener('mouseenter', stopOrbit);
@@ -344,16 +344,16 @@
     var fd = new Date(f.created_at);
     newsEl.innerHTML =
       '<div class="news-grid">' +
-        '<article class="news-feature">' +
+        '<a class="news-feature" href="' + UI.page('notices.html') + '?id=' + encodeURIComponent(f.id) + '">' +
           '<div class="news-date"><strong>' + pad2(fd.getDate()) + '</strong><span>' + fd.getFullYear() + '.' + pad2(fd.getMonth() + 1) + '</span></div>' +
           '<div class="news-body">' +
             '<span class="news-label">' + (f.pinned ? '중요 공지' : '공지') + '</span>' +
             '<h3>' + esc(f.title) + '</h3>' +
             (f.body ? '<p>' + esc(f.body) + '</p>' : '') +
           '</div>' +
-        '</article>' +
+        '</a>' +
         '<ul class="news-list">' + notices.slice(1, 6).map(function (n) {
-          return '<li><span class="ntitle">' + esc(n.title) + '</span><time>' + UI.formatShort(n.created_at) + '</time></li>';
+          return '<li><a href="' + UI.page('notices.html') + '?id=' + encodeURIComponent(n.id) + '"><span class="ntitle">' + esc(n.title) + '</span><time>' + UI.formatShort(n.created_at) + '</time></a></li>';
         }).join('') + (notices.length < 2 ? '<li class="news-none">다른 공지가 없습니다.</li>' : '') + '</ul>' +
       '</div>';
   }

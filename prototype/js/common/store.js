@@ -14,7 +14,7 @@
   };
 
   function emptyData() {
-    return { teams: [], matches: [], notices: [], albums: [] };
+    return { teams: [], matches: [], notices: [], albums: [], applications: [] };
   }
 
   function load() {
@@ -22,7 +22,7 @@
       var d = JSON.parse(localStorage.getItem(KEY));
       if (!d) return emptyData();
       var e = emptyData();
-      return { teams: d.teams || e.teams, matches: d.matches || e.matches, notices: d.notices || e.notices, albums: d.albums || e.albums };
+      return { teams: d.teams || e.teams, matches: d.matches || e.matches, notices: d.notices || e.notices, albums: d.albums || e.albums, applications: d.applications || e.applications };
     } catch (err) {
       return emptyData();
     }
@@ -98,11 +98,19 @@
       };
     });
     var n = [
-      { title: '[샘플] 2027 시즌 참가팀 모집 안내', body: '샘플 공지입니다.', pinned: true, created_at: day(-30, 10) },
-      { title: '[샘플] 3라운드 경기 일정 변경 안내', body: '샘플 공지입니다.', pinned: false, created_at: day(-8, 10) },
-      { title: '[샘플] 경기장 이용 수칙 안내', body: '샘플 공지입니다.', pinned: false, created_at: day(-2, 10) }
+      { title: '[샘플] 2027 시즌 참가팀 모집 안내', pinned: true, created_at: day(-30, 10),
+        body: '대경 대학 축구리그 2027 시즌에 함께할 팀을 모집합니다.\n\n■ 모집 대상: 대구·경산권 대학 축구 동아리·학과 팀\n■ 신청 방법: 홈페이지 [문의·참가신청] 메뉴\n■ 문의: 리그 운영진\n\n많은 신청 바랍니다.' },
+      { title: '[샘플] 3라운드 경기 일정 변경 안내', pinned: false, created_at: day(-8, 10),
+        body: '경기장 사정으로 3라운드 일부 경기 일정이 변경되었습니다.\n\n변경된 일정은 [일정·결과] 메뉴에서 확인해 주세요.\n불편을 드려 죄송합니다.' },
+      { title: '[샘플] 경기장 이용 수칙 안내', pinned: false, created_at: day(-2, 10),
+        body: '모든 팀과 관중은 아래 수칙을 지켜 주세요.\n\n1. 경기장 내 흡연 금지\n2. 쓰레기는 반드시 되가져가기\n3. 경기 시작 30분 전까지 도착하기' }
     ].map(function (x) { return Object.assign(x, { id: uid(), sample: true }); });
-    return { teams: t, matches: m, notices: n, albums: sampleAlbums(day) };
+    var apps = [
+      { type: 'join', team_name: '청룡FC', university: '대구가톨릭대학교', phone: '010-1234-5678', message: '2027 시즌 참가 희망합니다. 선수 18명입니다.', status: 'new', created_at: day(-1, 21) },
+      { type: 'inquiry', team_name: '라이온즈', university: '경일대학교', phone: '010-2345-6789', message: '선수 등록은 최대 몇 명까지 가능한가요?', status: 'review', created_at: day(-3, 14) },
+      { type: 'join', team_name: '이글스', university: '대구한의대학교', phone: '010-3456-7890', message: '', status: 'done', memo: '참가 확정, 회비 입금 완료', created_at: day(-9, 10) }
+    ].map(function (x, i) { return Object.assign(x, { id: uid(), sample: true, memo: x.memo || '', code: 'SAMPLE-' + (i + 1) }); });
+    return { teams: t, matches: m, notices: n, albums: sampleAlbums(day), applications: apps };
   }
 
   /* ---------- 샘플 앨범: 실제 사진 대신 쓰는 경기장 분위기 그림 (SVG) ---------- */
@@ -195,6 +203,56 @@
       });
     },
 
+    /* 문의·참가신청 (최신순) */
+    getApplications: function () {
+      return load().applications.slice().sort(function (a, b) { return a.created_at < b.created_at ? 1 : -1; });
+    },
+    getApplication: function (id) {
+      return load().applications.find(function (a) { return a.id === id; }) || null;
+    },
+    // 방문자가 보내는 신청서 (접수번호를 붙여서 저장)
+    submitApplication: function (app) {
+      var d = load();
+      var now = new Date();
+      app.status = 'new';
+      app.memo = '';
+      app.code = String(now.getFullYear()).slice(2) + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0') +
+        '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+      var saved = upsert(d.applications, app);
+      save(d);
+      return saved;
+    },
+    // 운영진이 상태·메모 변경
+    updateApplication: function (id, changes) {
+      var d = load();
+      var a = d.applications.find(function (x) { return x.id === id; });
+      if (!a) return null;
+      Object.assign(a, changes, { updated_at: new Date().toISOString() });
+      save(d);
+      return a;
+    },
+    deleteApplication: function (id) {
+      var d = load();
+      d.applications = d.applications.filter(function (a) { return a.id !== id; });
+      save(d);
+    },
+
+    getNotice: function (id) {
+      return load().notices.find(function (n) { return n.id === id; }) || null;
+    },
+    saveNotice: function (notice) {
+      var d = load();
+      if (notice.id) notice.updated_at = new Date().toISOString();
+      var saved = upsert(d.notices, notice);
+      save(d);
+      return saved;
+    },
+    deleteNotice: function (id) {
+      var d = load();
+      d.notices = d.notices.filter(function (n) { return n.id !== id; });
+      save(d);
+    },
+
     /* 앨범 (최신 날짜순) */
     getAlbums: function () {
       return load().albums.filter(function (a) { return a.photos && a.photos.length; }).sort(function (a, b) {
@@ -231,7 +289,7 @@
     },
     sampleComplete: function () {
       var d = load();
-      return d.teams.some(function (x) { return x.sample && x.photo; }) && d.albums.some(function (x) { return x.sample; });
+      return d.teams.some(function (x) { return x.sample && x.photo; }) && d.albums.some(function (x) { return x.sample; }) && d.applications.some(function (x) { return x.sample; });
     },
     // 빠진 샘플만 채워 넣음 (이전에 팀 샘플만 넣었다면 앨범 샘플만 추가)
     loadSample: function () {
@@ -249,6 +307,7 @@
         d.notices = d.notices.concat(s.notices);
       }
       if (!d.albums.some(function (x) { return x.sample; })) d.albums = d.albums.concat(s.albums);
+      if (!d.applications.some(function (x) { return x.sample; })) d.applications = d.applications.concat(s.applications);
       save(d);
     },
     clearSample: function () {
@@ -258,6 +317,7 @@
       d.matches = d.matches.filter(real);
       d.notices = d.notices.filter(real);
       d.albums = d.albums.filter(real);
+      d.applications = d.applications.filter(real);
       save(d);
     }
   };

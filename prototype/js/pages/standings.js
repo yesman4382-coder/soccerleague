@@ -68,7 +68,7 @@
           var gdCls = r.gd > 0 ? 'pos' : r.gd < 0 ? 'neg' : '';
           return '<tr' + (z ? ' style="--zone:' + esc(z.color) + '"' : '') + '>' +
             '<td class="c-rank"><span class="lt-rank">' + moveMark(r) + '<b class="num">' + r.rank + '</b></span></td>' +
-            '<td class="c-club"><a class="lt-club" href="matches.html?team=' + encodeURIComponent(r.team.id) + '" title="' + esc(r.team.name) + ' 경기 일정">' +
+            '<td class="c-club"><a class="lt-club" href="' + UI.page('matches.html') + '?team=' + encodeURIComponent(r.team.id) + '" title="' + esc(r.team.name) + ' 경기 일정">' +
               badge(r.team, 36) + '<span class="lt-name"><strong>' + esc(r.team.name) + '</strong>' +
               (r.team.university ? '<small>' + esc(r.team.university) + '</small>' : '') + '</span></a></td>' +
             '<td class="num">' + r.p + '</td>' +

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>문의·참가신청 | 대경 대학 축구리그</title>
+  <meta name="description" content="대경 대학 축구리그 참가신청과 문의">
+  <meta name="theme-color" content="#0D0F0E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>try{if(localStorage.getItem('dgleague_theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body class="apply-page">
+  <header id="site-header"></header>
+
+  <main>
+    <div class="container page-head">
+      <p class="eyebrow">2027 시즌</p>
+      <h1>문의·참가신청</h1>
+    </div>
+
+    <div class="container ap-body">
+      <div class="ap-main" id="ap-main">
+        <div class="ap-tabs" role="tablist" aria-label="신청 종류">
+          <button type="button" class="ap-tab" role="tab" data-type="join">
+            <strong>참가신청</strong><small>리그에 우리 팀을 등록하고 싶어요</small>
+          </button>
+          <button type="button" class="ap-tab" role="tab" data-type="inquiry">
+            <strong>문의하기</strong><small>규정·일정 등 궁금한 점이 있어요</small>
+          </button>
+        </div>
+
+        <form class="form ap-form" id="ap-form" novalidate>
+          <div class="form-row">
+            <label><span>팀명 <em>*</em></span>
+              <input name="team_name" maxlength="30" autocomplete="organization" placeholder="예: 블루윙스">
+            </label>
+            <label><span>대학 <em>*</em></span>
+              <input name="university" maxlength="30" placeholder="예: 경북대학교">
+            </label>
+          </div>
+          <label><span>대표 연락처 <em>*</em></span>
+            <input name="phone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="010-0000-0000">
+          </label>
+          <label><span id="msg-label">하고 싶은 말 (선택)</span>
+            <textarea name="message" rows="5" maxlength="1000" id="msg-input"></textarea>
+          </label>
+          <label class="check ap-agree">
+            <input type="checkbox" name="agree">
+            <span>연락을 위해 팀명·대학·전화번호를 수집하는 데 동의합니다. <em>*</em>
+              <small>수집한 정보는 신청 처리에만 쓰이며, 시즌 종료 후 지웁니다.</small></span>
+          </label>
+          <p class="form-error" id="form-error" role="alert"></p>
+          <button type="submit" class="btn btn-accent ap-submit" id="ap-submit">신청서 보내기 <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+
+      <aside class="ap-side">
+        <h2>진행 절차</h2>
+        <ol class="ap-steps" id="ap-steps"></ol>
+        <p class="ap-note">입력하신 번호로 운영진이 직접 연락드립니다.<br>평일 기준 2~3일 안에 확인합니다.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../js/common/store.js"></script>
+  <script src="../js/common/layout.js"></script>
+  <script src="../js/pages/apply.js"></script>
+</body>
+</html>

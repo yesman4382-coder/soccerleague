@@ -4,15 +4,15 @@
  */
 (function () {
   /*
-   * 사이트 주소 기준점: 이 파일(js/common/layout.js)이 있는 곳에서 두 단계 위가 사이트 맨 위 폴더.
+   * 사이트 주소 기준점: 이 파일(prototype/js/common/layout.js)에서 두 단계 위가 prototype 폴더, 메인 index.html 은 그 바깥.
    * 그래서 index.html 에서 열든 html/ 안의 페이지에서 열든, 내 컴퓨터든 실제 주소든 링크가 항상 맞습니다.
    */
   var SCRIPT = document.currentScript && document.currentScript.src;
   var ROOT = SCRIPT ? SCRIPT.replace(/js\/common\/layout\.js(\?.*)?$/, '') : '';
 
-  // 페이지 주소 만들기: page('matches.html') → .../html/matches.html, page('index.html') → .../index.html
+  // 페이지 주소 만들기: page('matches.html') → prototype/html/matches.html, page('index.html') → 저장소 맨 위의 index.html
   function page(name) {
-    return name === 'index.html' ? ROOT + 'index.html' : ROOT + 'html/' + name;
+    return name === 'index.html' ? ROOT + '../index.html' : ROOT + 'html/' + name;
   }
 
   var MENU = [

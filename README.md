@@ -34,7 +34,8 @@
 | `scripts/` | 검사 스크립트: `verify-rls.mjs` (DB 권한), `verify-auth.mjs` (관리자 로그인·보호, 사이트 실행 중 주소를 붙여 실행) |
 | `proxy.ts` | /admin 보호 (Next.js 16 의 middleware) |
 | `docs/` | 기획안 |
-| `prototype/` | 초기 정적 HTML 디자인 시안 (참고용) |
+| `index.html` | 정적 사이트 메인 페이지 — GitHub Pages 첫 화면 (https://yesman4382-coder.github.io/soccerleague/) |
+| `prototype/` | 정적 사이트의 나머지 페이지·디자인·스크립트 (`prototype/README.md` 참고) |
 
 ## 사용 라이브러리
 

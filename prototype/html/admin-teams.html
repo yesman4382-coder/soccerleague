@@ -97,12 +97,19 @@
           <button type="button" class="btn btn-line" id="sample-load">샘플 데이터 넣기</button>
           <button type="button" class="btn btn-line" id="sample-clear">샘플 데이터 지우기</button>
         </div>
+
+        <div class="sample-box">
+          <p>지금 이 브라우저에 등록한 팀·경기·공지·앨범을 배포 사이트(GitHub)에도 똑같이 보이게 하려면 내보내기를 누르세요.
+            받은 <b>site-data.js</b> 파일로 <b>prototype/js/common/site-data.js</b> 를 바꾼 뒤 커밋·푸시하면 됩니다. 참가신청(개인정보)은 포함되지 않습니다.</p>
+          <button type="button" class="btn btn-line" id="site-export">사이트 데이터 내보내기</button>
+        </div>
       </section>
     </div>
   </main>
 
   <footer id="site-footer"></footer>
 
+  <script src="../js/common/site-data.js"></script>
   <script src="../js/common/store.js"></script>
   <script src="../js/common/layout.js"></script>
   <script src="../js/admin/teams.js"></script>

@@ -5,6 +5,7 @@
  */
 (function () {
   var KEY = 'dgleague_v1';
+  var PUB_KEY = 'dgleague_published'; // 이 브라우저가 마지막으로 받은(또는 내보낸) 사이트 데이터 시각
 
   window.LEAGUE = {
     name: '대경 대학 축구리그',
@@ -319,15 +320,34 @@
       d.albums = d.albums.filter(real);
       d.applications = d.applications.filter(real);
       save(d);
+    },
+
+    /* 배포용 데이터 내보내기: 참가신청(개인정보)은 빼고 site-data.js 파일 내용으로 만듦 */
+    exportSite: function () {
+      var d = load();
+      var stamp = new Date().toISOString();
+      var pub = { published_at: stamp, data: { teams: d.teams, matches: d.matches, notices: d.notices, albums: d.albums } };
+      localStorage.setItem(PUB_KEY, stamp); // 내보낸 본인 브라우저는 이 파일로 덮어쓰지 않음
+      return '/*\n * 배포용 사이트 데이터 (' + stamp + ' 내보냄)\n * 운영진 → 팀 관리 → [사이트 데이터 내보내기] 로 다시 만들 수 있습니다.\n */\n' +
+        'window.SITE_DATA = ' + JSON.stringify(pub) + ';\n';
     }
   };
 
   /*
-   * 처음 방문한 브라우저(저장된 데이터가 전혀 없음)에는 샘플 데이터를 자동으로 채워
-   * 메인·참가팀·앨범·일정 등 모든 디자인이 바로 보이게 합니다.
-   * 운영진이 "샘플 데이터 지우기"를 누른 뒤에는 다시 채우지 않습니다.
+   * 처음 화면 데이터 정하기
+   * 1) 배포된 사이트 데이터(site-data.js)가 새로 올라왔으면 그것으로 바꿈 (참가신청은 이 브라우저 것 유지)
+   * 2) 아무 데이터도 없는 첫 방문이면 샘플 데이터를 채워 모든 디자인이 보이게 함
+   *    운영진이 "샘플 데이터 지우기"를 누른 뒤에는 다시 채우지 않음
    */
   try {
-    if (localStorage.getItem(KEY) === null) window.Store.loadSample();
+    var pub = window.SITE_DATA;
+    if (pub && pub.published_at && pub.data && localStorage.getItem(PUB_KEY) !== pub.published_at) {
+      var cur = load(), e = emptyData();
+      save({ teams: pub.data.teams || e.teams, matches: pub.data.matches || e.matches, notices: pub.data.notices || e.notices,
+             albums: pub.data.albums || e.albums, applications: cur.applications });
+      localStorage.setItem(PUB_KEY, pub.published_at);
+    } else if (localStorage.getItem(KEY) === null) {
+      window.Store.loadSample();
+    }
   } catch (err) { /* 저장소를 쓸 수 없는 환경이면 빈 화면으로 둠 */ }
 })();

@@ -226,6 +226,16 @@
     renderList();
   });
 
+  document.getElementById('site-export').addEventListener('click', function () {
+    var blob = new Blob([Store.exportSite()], { type: 'text/javascript' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'site-data.js';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    alert('site-data.js 를 받았습니다.\n이 파일로 prototype/js/common/site-data.js 를 바꾼 뒤 커밋·푸시하면 배포 사이트에 반영됩니다.');
+  });
+
   updatePreview();
   renderList();
 

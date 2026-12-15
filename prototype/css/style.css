@@ -286,22 +286,19 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
 /* =========================================================
    경기 스코어 띠
    ========================================================= */
-.ticker {
-  /* 배경·선을 화면 끝까지 늘이지 않고 글자 영역(제목 ~ 화살표)까지만 */
-  width: min(1216px, calc(100% - 64px)); margin: 0 auto;
-  background: var(--card); padding: 28px 0 0; border-bottom: 1px solid var(--line);
-}
-.ticker > .ticker-head { padding-left: 0; padding-right: 0; }
+.ticker { background: var(--card); padding: 28px 0 0; border-bottom: 1px solid var(--line); }
 .ticker-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
 .ticker-head h2 { font-size: 20px; font-weight: 800; letter-spacing: -.5px; }
 .ticker-ctrl { display: flex; align-items: center; gap: 6px; }
 .ticker-ctrl .link-arrow { margin-right: 14px; }
 .ticker-scroll {
   display: flex; overflow-x: auto; scroll-behavior: smooth;
-  border-top: 1px solid var(--line);
+  /* 배경·선은 화면 끝까지, 경기 카드는 왼쪽 제목 ~ 오른쪽 화살표 사이에서만 */
+  width: min(1216px, calc(100% - 64px)); margin: 0 auto;
   scrollbar-width: none;
 }
 .ticker-scroll::-webkit-scrollbar { display: none; }
+.ticker-line { border-top: 1px solid var(--line); }
 .tk-round {
   flex-shrink: 0; width: 72px; padding: 16px 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
@@ -1165,7 +1162,7 @@ body.admin:not(.admin-ok) .admin-main > :not(.admin-title):not(.gate) { display:
   .ops-menu { grid-template-columns: repeat(2, 1fr); }
   .ops-item { flex-wrap: wrap; }
   .container { padding-left: 24px; padding-right: 24px; }
-  .ticker { width: calc(100% - 48px); }
+  .ticker-scroll { width: calc(100% - 48px); }
   .hero { height: 560px; }
   .slide h1 { font-size: 60px; letter-spacing: -2.5px; }
   .s-title { font-size: 50px; letter-spacing: -2px; }
@@ -1210,7 +1207,7 @@ body.admin:not(.admin-ok) .admin-main > :not(.admin-title):not(.gate) { display:
 
 @media (max-width: 560px) {
   .container { padding-left: 20px; padding-right: 20px; }
-  .ticker { width: calc(100% - 40px); }
+  .ticker-scroll { width: calc(100% - 40px); }
   .clubbar-inner { height: 52px; }
   .clubbar-label, .clubbar-util { display: none; }
   .header-inner { height: 68px; }

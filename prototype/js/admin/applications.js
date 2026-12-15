@@ -1,5 +1,5 @@
 /* 운영진: 문의·참가신청 확인과 관리 */
-(function () {
+Store.requireAdmin(function () {
   var esc = UI.esc;
   var STATUS = [
     ['new', '새 신청'],
@@ -120,10 +120,13 @@
   listEl.addEventListener('change', function (e) {
     if (e.target.getAttribute('data-act') !== 'status') return;
     var c = e.target.closest('.aa-card');
-    Store.updateApplication(c.getAttribute('data-id'), { status: e.target.value });
-    render();
-    var again = listEl.querySelector('[data-id="' + c.getAttribute('data-id') + '"]');
-    if (again) flash(again, '상태를 바꿨습니다');
+    var id = c.getAttribute('data-id');
+    Store.updateApplication(id, { status: e.target.value }).then(function () {
+      var again = listEl.querySelector('[data-id="' + id + '"]');
+      if (again) flash(again, '상태를 바꿨습니다');
+    }, function (err) { alert('저장하지 못했습니다: ' + err.message); });
+    render(); // 화면은 바로 바꿈
+    UI.refreshAppCount();
   });
   // 메모는 입력을 멈추면 자동 저장
   listEl.addEventListener('input', function (e) {
@@ -131,8 +134,9 @@
     var c = e.target.closest('.aa-card'), t = e.target;
     clearTimeout(t._t);
     t._t = setTimeout(function () {
-      Store.updateApplication(c.getAttribute('data-id'), { memo: t.value.trim() });
-      flash(c, '메모 저장됨');
+      Store.updateApplication(c.getAttribute('data-id'), { memo: t.value.trim() }).then(function () {
+        flash(c, '메모 저장됨');
+      }, function (err) { flash(c, '메모 저장 실패: ' + err.message); });
     }, 600);
   });
   listEl.addEventListener('click', function (e) {
@@ -149,10 +153,11 @@
       var c = del.closest('.aa-card');
       var a = Store.getApplication(c.getAttribute('data-id'));
       if (!a || !confirm('"' + a.team_name + '"의 ' + TYPE_LABEL[a.type] + '을(를) 삭제할까요?\n삭제하면 되돌릴 수 없습니다.')) return;
-      Store.deleteApplication(a.id);
+      Store.deleteApplication(a.id).catch(function (err) { alert('삭제하지 못했습니다: ' + err.message); location.reload(); });
       render();
+      UI.refreshAppCount();
     }
   });
 
   render();
-})();
+});

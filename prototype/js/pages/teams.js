@@ -1,5 +1,5 @@
 /* 참가팀 페이지: 왼쪽 로고·팀명·학교, 오른쪽 팀 단체 사진, 그 아래 각오 */
-(function () {
+Store.ready(function () {
   var esc = UI.esc, badge = UI.badge;
   var teams = Store.getTeams();
   var matches = Store.getMatches();
@@ -103,4 +103,4 @@
   });
 
   show(at);
-})();
+});

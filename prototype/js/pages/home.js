@@ -1,5 +1,5 @@
 /* 메인 페이지: 메인 슬라이드, 경기 스코어 띠, 공지, 시즌 기록, 순위표 */
-(function () {
+Store.ready(function () {
   var esc = UI.esc, badge = UI.badge;
   var teams = Store.getTeams();
   var matches = Store.getMatches();
@@ -422,4 +422,4 @@
   document.getElementById('cta-title').innerHTML = teams.length
     ? esc(LEAGUE.season) + ' 시즌,<br>다음 주인공은 우리 팀'
     : esc(LEAGUE.season) + ' 시즌<br>참가팀 모집 중';
-})();
+});

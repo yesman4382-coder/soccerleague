@@ -1,5 +1,5 @@
 /* 리그 순위 페이지: 전체 순위표 */
-(function () {
+Store.ready(function () {
   var esc = UI.esc, badge = UI.badge;
 
   /*
@@ -89,4 +89,4 @@
   document.getElementById('lt-legend').innerHTML = ZONES.map(function (z) {
     return '<li><i style="background:' + esc(z.color) + '"></i>' + esc(z.label) + '</li>';
   }).join('') + '<li><span class="lt-mv up">▲</span><span class="lt-mv down">▼</span> 지난 라운드 대비 순위 변동</li>';
-})();
+});

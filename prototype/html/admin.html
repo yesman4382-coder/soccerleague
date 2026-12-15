@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>운영 홈 · 운영진 | 대경 대학 축구리그</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>try{if(localStorage.getItem('dgleague_theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body class="admin">
+  <header id="site-header"></header>
+
+  <main class="container admin-main">
+    <div class="admin-title">
+      <div>
+        <p class="eyebrow" id="ops-date">운영진</p>
+        <h1>운영 홈</h1>
+      </div>
+    </div>
+    <nav class="admin-tabs" aria-label="운영진 메뉴">
+      <a href="admin.html" class="is-active" aria-current="page">운영 홈</a>
+      <a href="admin-matches.html">경기 관리</a>
+      <a href="admin-teams.html">팀 관리</a>
+      <a href="admin-applications.html">신청 관리</a>
+      <a href="admin-notices.html">공지 관리</a>
+      <a href="admin-album.html">앨범 관리</a>
+    </nav>
+
+    <div class="alert">리그를 운영하면서 넣고, 고치고, 지울 일은 모두 여기서 시작하세요. 저장하는 즉시 사이트에 반영됩니다.</div>
+
+    <div class="ops-grid">
+      <!-- 지금 할 일 -->
+      <section class="card ops-todo">
+        <div class="card-head"><h2>지금 할 일 <span class="count" id="todo-count"></span></h2></div>
+        <ul class="ops-list" id="todo-list"></ul>
+      </section>
+
+      <!-- 다가오는 경기 -->
+      <section class="card">
+        <div class="card-head">
+          <h2>다가오는 경기</h2>
+          <a class="link-arrow" href="admin-matches.html">경기 관리</a>
+        </div>
+        <div id="upcoming"></div>
+      </section>
+    </div>
+
+    <!-- 관리 메뉴 -->
+    <h2 class="ops-h">관리 메뉴</h2>
+    <div class="ops-menu" id="ops-menu"></div>
+
+    <div class="ops-grid ops-bottom">
+      <!-- 자동 계산 -->
+      <section class="card">
+        <div class="card-head"><h2>입력하지 않아도 자동으로 바뀌는 것</h2></div>
+        <ul class="ops-auto">
+          <li><b>순위표</b> — 종료된 경기 점수로 계산 (승점 → 골득실 → 다득점 → 맞대결 → 페어플레이)</li>
+          <li><b>시즌 기록</b> — 총 득점, 최다 득점·최소 실점 팀, 페어플레이 팀</li>
+          <li><b>메인 화면</b> — 경기 스코어 띠, 참가팀 소개, 최신 공지·앨범</li>
+          <li><b>참가팀 페이지</b> — 팀별 순위·승점·전적</li>
+        </ul>
+      </section>
+
+      <!-- 시즌 -->
+      <section class="card">
+        <div class="card-head"><h2>시즌</h2></div>
+        <p class="ops-season">지금 시즌 <b class="num" id="season-now"></b></p>
+        <form class="form ops-season-form" id="season-form" novalidate>
+          <label><span>새 시즌 연도</span><input name="year" type="number" min="2000" max="2100" required></label>
+          <button type="submit" class="btn btn-line">새 시즌 시작</button>
+        </form>
+        <p class="gate-note">새 시즌을 시작하면 일정·결과·순위가 새 시즌 기준으로 비워집니다. 지난 시즌 경기 기록은 지워지지 않고 데이터베이스에 보관되며, 팀·공지·앨범은 그대로 남습니다.</p>
+        <p class="form-error" id="season-error" role="alert"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+  <script src="../js/common/config.js"></script>
+  <script src="../js/common/store.js"></script>
+  <script src="../js/common/layout.js"></script>
+  <script src="../js/admin/home.js"></script>
+</body>
+</html>

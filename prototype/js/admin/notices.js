@@ -1,5 +1,5 @@
 /* 운영진: 공지 쓰기·수정·삭제 */
-(function () {
+Store.requireAdmin(function () {
   var esc = UI.esc;
   var form = document.getElementById('notice-form');
   var errorEl = document.getElementById('form-error');
@@ -60,17 +60,22 @@
     var notice = { title: title, body: body, pinned: field('pinned').checked };
     var id = field('id').value;
     if (id) notice.id = id;
-    try {
-      var saved = Store.saveNotice(notice);
-    } catch (err) {
+    var btn = document.getElementById('submit-btn'), label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '저장 중…';
+    errorEl.textContent = '';
+    Store.saveNotice(notice).then(function (saved) {
+      btn.disabled = false;
+      resetForm();
+      renderList();
+      if (!id && confirm('공지를 등록했습니다. 공지사항 페이지에서 확인할까요?')) {
+        location.href = UI.page('notices.html') + '?id=' + encodeURIComponent(saved.id);
+      }
+    }, function (err) {
+      btn.disabled = false;
+      btn.textContent = label;
       errorEl.textContent = err.message;
-      return;
-    }
-    resetForm();
-    renderList();
-    if (!id && confirm('공지를 등록했습니다. 공지사항 페이지에서 확인할까요?')) {
-      location.href = UI.page('notices.html') + '?id=' + encodeURIComponent(saved.id);
-    }
+    });
   });
 
   document.getElementById('cancel-btn').addEventListener('click', resetForm);
@@ -83,12 +88,13 @@
     if (del) {
       var n = Store.getNotice(del);
       if (!n || !confirm('"' + n.title + '" 공지를 삭제할까요?')) return;
-      Store.deleteNotice(del);
-      if (field('id').value === del) resetForm();
-      renderList();
+      Store.deleteNotice(del).then(function () {
+        if (field('id').value === del) resetForm();
+        renderList();
+      }, function (err) { alert(err.message); });
     }
   });
 
   resetForm();
   renderList();
-})();
+});

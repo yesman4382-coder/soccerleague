@@ -1,5 +1,5 @@
 /* 일정·결과 페이지: 팀 로고 필터 + 월별 경기 목록 */
-(function () {
+Store.ready(function () {
   var esc = UI.esc, badge = UI.badge;
   var teams = Store.getTeams();
   var matches = Store.getMatches();
@@ -192,4 +192,4 @@
   // 선택된 팀 로고가 화면 밖이면 보이도록 스크롤
   var activeBtn = filterEl.querySelector('.tf-item.is-active');
   if (activeBtn && activeBtn.scrollIntoView) activeBtn.scrollIntoView({ block: 'nearest', inline: 'center' });
-})();
+});

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
   <title>팀 관리 · 운영진 | 대경 대학 축구리그</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -21,15 +22,17 @@
       </div>
     </div>
     <nav class="admin-tabs" aria-label="운영진 메뉴">
+      <a href="admin.html">운영 홈</a>
+      <a href="admin-matches.html">경기 관리</a>
       <a href="admin-teams.html" class="is-active" aria-current="page">팀 관리</a>
-      <a href="admin-album.html">앨범 관리</a>
-      <a href="admin-notices.html">공지 관리</a>
       <a href="admin-applications.html">신청 관리</a>
+      <a href="admin-notices.html">공지 관리</a>
+      <a href="admin-album.html">앨범 관리</a>
     </nav>
 
     <div class="alert">
       <strong>임시 운영 모드</strong> — 지금은 이 컴퓨터의 브라우저에만 저장됩니다.
-      3단계(Supabase 연결) 후에는 사이트 방문자 모두에게 보이고, 5단계에서 운영진 로그인이 붙습니다.
+      prototype/js/common/config.js 에 Supabase 주소·키를 넣으면 운영진 로그인이 생기고, 저장한 내용이 모든 방문자에게 보입니다.
     </div>
 
     <div class="admin-grid">
@@ -92,16 +95,17 @@
         </div>
         <div id="admin-team-list"></div>
 
-        <div class="sample-box">
+        <div class="sample-box" id="move-box" hidden>
+          <p><b>이 브라우저에 저장해 둔 데이터가 있습니다.</b> Supabase 연결 전에 등록한 내용을 한 번에 옮길 수 있습니다.<br>
+            <span id="move-summary"></span></p>
+          <button type="button" class="btn btn-accent" id="move-run">Supabase 로 옮기기</button>
+          <p class="move-status" id="move-status" role="status"></p>
+        </div>
+
+        <div class="sample-box" id="sample-box">
           <p>디자인을 미리 보고 싶다면 샘플 데이터(팀 6개, 경기, 공지, 앨범)를 넣어 보세요. 직접 등록한 팀은 지워지지 않습니다.</p>
           <button type="button" class="btn btn-line" id="sample-load">샘플 데이터 넣기</button>
           <button type="button" class="btn btn-line" id="sample-clear">샘플 데이터 지우기</button>
-        </div>
-
-        <div class="sample-box">
-          <p>지금 이 브라우저에 등록한 팀·경기·공지·앨범을 배포 사이트(GitHub)에도 똑같이 보이게 하려면 내보내기를 누르세요.
-            받은 <b>site-data.js</b> 파일로 <b>prototype/js/common/site-data.js</b> 를 바꾼 뒤 커밋·푸시하면 됩니다. 참가신청(개인정보)은 포함되지 않습니다.</p>
-          <button type="button" class="btn btn-line" id="site-export">사이트 데이터 내보내기</button>
         </div>
       </section>
     </div>
@@ -109,7 +113,8 @@
 
   <footer id="site-footer"></footer>
 
-  <script src="../js/common/site-data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+  <script src="../js/common/config.js"></script>
   <script src="../js/common/store.js"></script>
   <script src="../js/common/layout.js"></script>
   <script src="../js/admin/teams.js"></script>

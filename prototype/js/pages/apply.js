@@ -1,5 +1,5 @@
 /* 문의·참가신청: 방문자가 신청서를 보내는 화면 (apply.html, apply.html?type=inquiry) */
-(function () {
+Store.ready(function () {
   var esc = UI.esc;
   var form = document.getElementById('ap-form');
   var errorEl = document.getElementById('form-error');
@@ -68,13 +68,15 @@
     if (type === 'inquiry' && !msg) return fail('문의 내용을 입력하세요.', 'message');
     if (!field('agree').checked) return fail('개인정보 수집에 동의해 주세요.', 'agree');
 
-    var saved;
-    try {
-      saved = Store.submitApplication({ type: type, team_name: team, university: univ, phone: phone, message: msg });
-    } catch (err) {
-      return fail(err.message);
-    }
-    done(saved);
+    var btn = form.querySelector('[type=submit]'), label = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = '보내는 중…';
+    errorEl.textContent = '';
+    Store.submitApplication({ type: type, team_name: team, university: univ, phone: phone, message: msg }).then(done, function (err) {
+      btn.disabled = false;
+      btn.innerHTML = label;
+      fail(err.message);
+    });
   });
 
   function done(a) {
@@ -99,4 +101,4 @@
   }
 
   setType(type);
-})();
+});

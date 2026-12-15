@@ -93,7 +93,7 @@
           '<a class="clubbar-label" href="' + page('teams.html') + '">참가팀</a>' +
           '<div class="clubbar-list">' + list + '</div>' +
           '<div class="clubbar-util">' +
-            '<a href="' + page('admin-teams.html') + '">운영진</a>' +
+            '<a href="' + page('admin.html') + '">운영진</a>' +
           '</div>' +
         '</div>' +
       '</div>');
@@ -112,7 +112,7 @@
         '<button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>' +
         '<nav class="main-nav" aria-label="주 메뉴">' +
           MENU.map(function (m) { return link(m, 'nav-link'); }).join('') +
-          '<a class="nav-link nav-admin' + (currentPage().indexOf('admin') === 0 ? ' is-active' : '') + '" href="' + page('admin-teams.html') + '">운영진</a>' +
+          '<a class="nav-link nav-admin' + (currentPage().indexOf('admin') === 0 ? ' is-active' : '') + '" href="' + page('admin.html') + '">운영진</a>' +
         '</nav>' +
         '<button class="theme-btn" type="button" aria-label="화이트 모드로 바꾸기" title="화이트 모드로 바꾸기">' +
           '<svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>' +
@@ -179,13 +179,23 @@
 
   window.UI = { page: page, esc: esc, formatDate: formatDate, formatShort: formatShort, formatTime: formatTime, badge: badge, emblem: emblem };
 
-  renderHeader();
-
-  // 운영진 탭: 아직 확인하지 않은 신청서 수 표시
-  var appTab = document.querySelector('.admin-tabs a[href="admin-applications.html"]');
-  if (appTab && Store.getApplications) {
+  // 운영진 탭: 아직 확인하지 않은 신청서 수 표시 (Supabase 연결 시에는 로그인 후 다시 계산)
+  function refreshAppCount() {
+    var appTab = document.querySelector('.admin-tabs a[href="admin-applications.html"]');
+    if (!appTab) return;
+    var old = appTab.querySelector('.tab-count');
+    if (old) old.remove();
     var fresh = Store.getApplications().filter(function (a) { return a.status === 'new'; }).length;
     if (fresh) appTab.insertAdjacentHTML('beforeend', ' <span class="tab-count num">' + fresh + '</span>');
   }
-  renderFooter();
+  window.UI.refreshAppCount = refreshAppCount;
+
+  // 데이터를 다 불러온 뒤 위·아래 공통 부분 그리기
+  Store.ready(function () {
+    // 페이지 위쪽 "2027 시즌" 같은 글자를 지금 시즌으로
+    document.querySelectorAll('[data-season]').forEach(function (el) { el.textContent = LEAGUE.season + ' 시즌'; });
+    renderHeader();
+    refreshAppCount();
+    renderFooter();
+  });
 })();

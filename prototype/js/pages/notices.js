@@ -3,7 +3,7 @@
  *   notices.html            → 목록 (중요 공지 상단 고정, 검색, 10개씩 페이지)
  *   notices.html?id=...     → 글 보기 (이전·다음 글)
  */
-(function () {
+Store.ready(function () {
   var esc = UI.esc;
   var PER_PAGE = 10;
   var board = document.getElementById('board');
@@ -110,4 +110,4 @@
       : '<p class="empty">' + (q ? '검색 결과가 없습니다.' : '등록된 공지사항이 없습니다.') + '</p>') +
     pager +
     (q ? '<div class="nb-actions">' + '<a class="btn btn-line" href="' + UI.page('notices.html') + '">전체 목록</a></div>' : '');
-})();
+});

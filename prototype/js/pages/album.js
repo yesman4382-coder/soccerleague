@@ -1,5 +1,5 @@
 /* 리그 앨범 페이지: 앨범 목록 (첫 앨범은 크게) + 사진 보기 */
-(function () {
+Store.ready(function () {
   var esc = UI.esc;
   var albums = Store.getAlbums();
   var grid = document.getElementById('album-grid');
@@ -53,4 +53,4 @@
   // 링크로 들어온 경우 (?album=...) 바로 열기
   var want = new URLSearchParams(location.search).get('album');
   if (want && byId[want]) Gallery.open(byId[want], 0);
-})();
+});

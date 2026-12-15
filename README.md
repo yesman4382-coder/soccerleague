@@ -30,7 +30,7 @@
 | --- | --- |
 | `app/` | 화면(페이지) |
 | `lib/supabase/` | Supabase 연결 코드 (`admin.ts` 는 서버 전용 비밀 키 사용) |
-| `supabase/` | DB 테이블(01), 보안 정책(02), 관리자 등록(03) SQL — SQL Editor 에 순서대로 실행 |
+| `supabase/` | DB 테이블(01), 보안 정책(02), 관리자 등록(03), 홈페이지용 앨범·신청서·사진 저장소(04) SQL — SQL Editor 에 순서대로 실행 |
 | `scripts/` | 검사 스크립트: `verify-rls.mjs` (DB 권한), `verify-auth.mjs` (관리자 로그인·보호, 사이트 실행 중 주소를 붙여 실행) |
 | `proxy.ts` | /admin 보호 (Next.js 16 의 middleware) |
 | `docs/` | 기획안 |

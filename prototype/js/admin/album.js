@@ -1,5 +1,5 @@
 /* 운영진: 앨범 만들기·수정·삭제, 사진 올리기 */
-(function () {
+Store.requireAdmin(function () {
   var esc = UI.esc;
   var MAX_EDGE = 1600;     // 사진 긴 변을 이 크기로 줄여서 저장
   var QUALITY = 0.8;       // JPEG 품질
@@ -165,14 +165,19 @@
     };
     var id = field('id').value;
     if (id) album.id = id;
-    try {
-      Store.saveAlbum(album);
-    } catch (err) {
+    var btn = document.getElementById('submit-btn'), label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = Store.isRemote() ? '사진 올리는 중…' : '저장 중…';
+    errorEl.textContent = '';
+    Store.saveAlbum(album).then(function () {
+      btn.disabled = false;
+      resetForm();
+      renderList();
+    }, function (err) {
+      btn.disabled = false;
+      btn.textContent = label;
       errorEl.textContent = err.message;
-      return;
-    }
-    resetForm();
-    renderList();
+    });
   });
 
   document.getElementById('cancel-btn').addEventListener('click', resetForm);
@@ -181,6 +186,7 @@
   function renderList() {
     var albums = Store.getAlbums();
     document.getElementById('album-count').textContent = albums.length + '개';
+    document.getElementById('usage').hidden = Store.isRemote(); // Supabase 연결 시에는 브라우저 저장 공간 제한 없음
     var used = Store.usageMB();
     var pct = Math.min(100, used / LIMIT_MB * 100);
     document.getElementById('usage').innerHTML =
@@ -209,12 +215,13 @@
     if (del) {
       var a = Store.getAlbum(del);
       if (!a || !confirm('"' + a.title + '" 앨범과 사진 ' + a.photos.length + '장을 삭제할까요?')) return;
-      Store.deleteAlbum(del);
-      if (field('id').value === del) resetForm();
-      renderList();
+      Store.deleteAlbum(del).then(function () {
+        if (field('id').value === del) resetForm();
+        renderList();
+      }, function (err) { alert(err.message); });
     }
   });
 
   resetForm();
   renderList();
-})();
+});

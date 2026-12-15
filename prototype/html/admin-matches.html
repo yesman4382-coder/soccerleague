@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>경기 관리 · 운영진 | 대경 대학 축구리그</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>try{if(localStorage.getItem('dgleague_theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body class="admin">
+  <header id="site-header"></header>
+
+  <main class="container admin-main">
+    <div class="admin-title">
+      <div>
+        <p class="eyebrow">운영진</p>
+        <h1>경기 관리</h1>
+      </div>
+    </div>
+    <nav class="admin-tabs" aria-label="운영진 메뉴">
+      <a href="admin.html">운영 홈</a>
+      <a href="admin-matches.html" class="is-active" aria-current="page">경기 관리</a>
+      <a href="admin-teams.html">팀 관리</a>
+      <a href="admin-applications.html">신청 관리</a>
+      <a href="admin-notices.html">공지 관리</a>
+      <a href="admin-album.html">앨범 관리</a>
+    </nav>
+
+    <div class="alert">
+      경기 일정과 결과를 넣으면 <b>일정·결과, 메인 경기 띠, 순위표, 시즌 기록</b>이 자동으로 바뀝니다.
+    </div>
+
+    <div class="admin-grid match-admin">
+      <!-- 경기 등록·수정 -->
+      <section class="card">
+        <div class="card-head"><h2 id="form-title">새 경기 등록</h2></div>
+        <form id="match-form" class="form" novalidate>
+          <input type="hidden" name="id">
+          <div class="form-row">
+            <label><span>라운드 <em>*</em></span>
+              <input name="round" type="number" min="1" max="99" required value="1">
+            </label>
+            <label><span>경기 상태</span>
+              <select name="status">
+                <option value="scheduled">예정</option>
+                <option value="finished">종료 (결과 입력)</option>
+                <option value="postponed">연기</option>
+                <option value="cancelled">취소 (방문자 화면에서 숨김)</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label><span>날짜 <em>*</em></span>
+              <input name="date" type="date" required>
+            </label>
+            <label><span>시작 시간 <em>*</em></span>
+              <input name="time" type="time" required value="14:00" step="300">
+            </label>
+          </div>
+          <label><span>경기장</span>
+            <input name="venue" maxlength="60" list="venue-list" placeholder="예: 경북대 대운동장">
+            <datalist id="venue-list"></datalist>
+          </label>
+
+          <div class="mf-teams">
+            <div class="mf-side">
+              <span class="mf-label">홈</span>
+              <select name="home_id" aria-label="홈팀"></select>
+              <input name="home_score" type="number" min="0" max="99" class="mf-score" aria-label="홈팀 점수" placeholder="-">
+              <div class="mf-cards">
+                <label title="경고"><span class="card-y" aria-hidden="true"></span><input name="home_y" type="number" min="0" max="20" value="0" aria-label="홈팀 경고 수"></label>
+                <label title="퇴장"><span class="card-r" aria-hidden="true"></span><input name="home_r" type="number" min="0" max="11" value="0" aria-label="홈팀 퇴장 수"></label>
+              </div>
+            </div>
+            <span class="mf-vs">VS</span>
+            <div class="mf-side">
+              <span class="mf-label">원정</span>
+              <select name="away_id" aria-label="원정팀"></select>
+              <input name="away_score" type="number" min="0" max="99" class="mf-score" aria-label="원정팀 점수" placeholder="-">
+              <div class="mf-cards">
+                <label title="경고"><span class="card-y" aria-hidden="true"></span><input name="away_y" type="number" min="0" max="20" value="0" aria-label="원정팀 경고 수"></label>
+                <label title="퇴장"><span class="card-r" aria-hidden="true"></span><input name="away_r" type="number" min="0" max="11" value="0" aria-label="원정팀 퇴장 수"></label>
+              </div>
+            </div>
+          </div>
+          <p class="mf-hint">점수는 상태가 <b>종료</b>일 때만 반영됩니다. 경고(노랑)·퇴장(빨강) 수는 순위의 페어플레이 점수에 쓰입니다.</p>
+
+          <label><span>비고 (사이트 화면에는 나오지 않음 · 개인정보는 적지 마세요)</span>
+            <input name="note" maxlength="300" placeholder="예: 우천으로 30분 지연">
+          </label>
+          <p class="form-error" id="form-error" role="alert"></p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-accent" id="submit-btn">등록하기</button>
+            <button type="button" class="btn btn-line" id="cancel-btn" hidden>취소</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 경기 목록 -->
+      <section class="card">
+        <div class="card-head">
+          <h2>이번 시즌 경기 <span class="count" id="match-count"></span></h2>
+          <a class="link-arrow" href="matches.html">일정·결과 페이지</a>
+        </div>
+        <div class="aa-chips mx-chips" id="match-filter" role="group" aria-label="경기 거르기"></div>
+        <div id="admin-match-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+  <script src="../js/common/config.js"></script>
+  <script src="../js/common/store.js"></script>
+  <script src="../js/common/layout.js"></script>
+  <script src="../js/admin/matches.js"></script>
+</body>
+</html>

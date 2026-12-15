@@ -1,5 +1,5 @@
 /* 운영진: 팀 등록·수정·삭제 */
-(function () {
+Store.requireAdmin(function () {
   var esc = UI.esc;
   var form = document.getElementById('team-form');
   var errorEl = document.getElementById('form-error');
@@ -186,14 +186,19 @@
     };
     var id = field('id').value;
     if (id) team.id = id;
-    try {
-      Store.saveTeam(team);
-    } catch (err) {
+    var btn = document.getElementById('submit-btn'), label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '저장 중…';
+    errorEl.textContent = '';
+    Store.saveTeam(team).then(function () {
+      btn.disabled = false;
+      resetForm();
+      renderList();
+    }, function (err) {
+      btn.disabled = false;
+      btn.textContent = label;
       errorEl.textContent = err.message;
-      return;
-    }
-    resetForm();
-    renderList();
+    });
   });
 
   document.getElementById('admin-team-list').addEventListener('click', function (e) {
@@ -203,16 +208,16 @@
     if (delId) {
       var t = Store.getTeam(delId);
       if (!t || !confirm('"' + t.name + '" 팀을 삭제할까요?')) return;
-      try {
-        Store.deleteTeam(delId);
+      Store.deleteTeam(delId).then(function () {
         if (field('id').value === delId) resetForm();
         renderList();
-      } catch (err) {
-        alert(err.message);
-      }
+      }, function (err) { alert(err.message); });
     }
   });
 
+  /* 샘플 데이터: Supabase 연결 전(미리보기 모드)에만 보임 */
+  var sampleBox = document.getElementById('sample-box');
+  sampleBox.hidden = Store.isRemote();
   document.getElementById('sample-load').addEventListener('click', function () {
     if (Store.sampleComplete()) { alert('샘플 데이터가 이미 들어 있습니다.'); return; }
     Store.loadSample();
@@ -226,21 +231,34 @@
     renderList();
   });
 
-  document.getElementById('site-export').addEventListener('click', function () {
-    var blob = new Blob([Store.exportSite()], { type: 'text/javascript' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'site-data.js';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-    alert('site-data.js 를 받았습니다.\n이 파일로 prototype/js/common/site-data.js 를 바꾼 뒤 커밋·푸시하면 배포 사이트에 반영됩니다.');
-  });
+  /* 이 브라우저에 저장해 둔 데이터를 Supabase 로 옮기기 (남은 데이터가 있을 때만 보임) */
+  var moveBox = document.getElementById('move-box');
+  var left = Store.leftovers();
+  if (left) {
+    moveBox.hidden = false;
+    document.getElementById('move-summary').textContent =
+      '팀 ' + left.teams.length + '개 · 공지 ' + left.notices.length + '건 · 앨범 ' + left.albums.length + '개 · 신청서 ' + left.applications.length + '건 (샘플 제외)';
+    document.getElementById('move-run').addEventListener('click', function () {
+      if (!confirm('이 브라우저에 저장된 데이터를 Supabase 로 옮길까요?\n이미 같은 이름으로 등록된 팀은 건너뜁니다.')) return;
+      var btn = this, st = document.getElementById('move-status');
+      btn.disabled = true;
+      Store.importLocal(function (msg) { st.textContent = '옮기는 중… ' + msg; }).then(function (n) {
+        st.textContent = '완료: 팀 ' + n.teams + '개, 공지 ' + n.notices + '건, 앨범 ' + n.albums + '개, 신청서 ' + n.applications + '건을 옮겼습니다.';
+        renderList();
+        UI.refreshAppCount();
+      }, function (err) {
+        st.textContent = '중간에 멈췄습니다: ' + err.message + ' (다시 누르면 남은 것부터 이어서 옮깁니다)';
+        btn.disabled = false;
+      });
+    });
+  }
 
   updatePreview();
   renderList();
 
   // 신청 관리에서 [참가팀으로 등록]을 누르고 온 경우: 팀명·대학을 미리 채워 둠
   var pre = new URLSearchParams(location.search);
+  if (pre.get('edit')) editTeam(pre.get('edit'));
   if (pre.get('name')) {
     field('name').value = pre.get('name');
     field('university').value = pre.get('univ') || '';
@@ -249,4 +267,4 @@
     document.getElementById('form-title').textContent = '새 팀 등록 (참가신청에서 가져옴)';
     field('short_name').focus();
   }
-})();
+});

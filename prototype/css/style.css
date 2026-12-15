@@ -407,16 +407,9 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
 .badge-img { object-fit: contain; background: #fff; }
 
 /* ---------- 푸터 ---------- */
-.site-footer { background: var(--bg); color: var(--muted); padding: 56px 0 32px; font-size: 14px; }
-.footer-inner { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; }
-.footer-brand { display: flex; align-items: center; gap: 14px; }
-.footer-inner strong { color: var(--text); font-size: 16px; }
-.footer-inner p { margin: 2px 0 0; }
-.footer-links { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: flex-end; align-content: center; }
-.footer-link { font-weight: 600; color: var(--text); }
-.footer-link:hover { color: var(--accent-ink); }
+.site-footer { background: var(--bg); color: var(--muted); padding: 24px 0 32px; font-size: 14px; }
 .copyright {
-  grid-column: 1 / -1; margin-top: 16px; padding-top: 24px; border-top: 1px solid var(--line);
+  margin: 0; padding-top: 24px; border-top: 1px solid var(--line);
   font-family: var(--display); font-size: 12px; letter-spacing: .5px;
 }
 
@@ -597,8 +590,11 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   transition: transform 1.2s cubic-bezier(.2, .7, .2, 1);
 }
-.sa-feature:hover img { transform: scale(1.05); }
-.sa-feature.is-swap img { animation: saSwap .5s ease; }
+/* 메인 앨범 사진: 잘리지 않게 전체를 보여주고, 남는 곳은 같은 사진을 흐리게 채움 */
+.sa-feature img.sa-photo { object-fit: contain; }
+.sa-feature img.sa-bg { object-fit: cover; filter: blur(28px) brightness(.45) saturate(1.2); transform: scale(1.2); }
+.sa-feature:hover img.sa-photo { transform: scale(1.02); }
+.sa-feature.is-swap img.sa-photo { animation: saSwap .5s ease; }
 @keyframes saSwap { from { opacity: .2; transform: scale(1.03); } to { opacity: 1; } }
 .sa-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 45%, rgba(0,0,0,.88) 100%); }
 .sa-count {
@@ -1229,8 +1225,6 @@ body.admin:not(.admin-ok) .admin-main > :not(.admin-title):not(.gate) { display:
   .mx-match { grid-area: match; padding: 8px 0 4px; }
   .mx-venue { grid-area: venue; padding: 0; font-size: 13px; }
   .mx-extra { grid-area: extra; flex-direction: column; justify-content: center; }
-  .footer-inner { grid-template-columns: 1fr; }
-  .footer-links { justify-content: flex-start; }
 }
 
 @media (max-width: 560px) {

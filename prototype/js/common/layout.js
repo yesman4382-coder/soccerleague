@@ -132,13 +132,7 @@
     if (!el) return;
     el.className = 'site-footer';
     el.innerHTML =
-      '<div class="container footer-inner">' +
-        '<div class="footer-brand">' + emblem(40) +
-          '<div><strong>' + esc(LEAGUE.name) + '</strong><p>' + esc(LEAGUE.region) + ' 대학생 아마추어 축구 리그</p></div>' +
-        '</div>' +
-        '<div class="footer-links">' +
-          MENU.map(function (m) { return link(m, 'footer-link'); }).join('') +
-        '</div>' +
+      '<div class="container">' +
         '<p class="copyright">© ' + esc(LEAGUE.season) + ' ' + esc(LEAGUE.nameEn) + '. All rights reserved.</p>' +
       '</div>';
   }

@@ -74,7 +74,9 @@ Store.ready(function () {
     var side = albums.slice(0, 4);
     return '<div class="s-album">' +
       '<button type="button" class="sa-feature" data-album="' + esc(a.id) + '" aria-label="' + esc(a.title) + ' 앨범 보기">' +
-        '<img src="' + esc(Gallery.cover(a)) + '" alt="">' +
+        // 뒤: 같은 사진을 흐리게 깔아 빈 곳을 채움 / 앞: 사진 전체가 잘리지 않게
+        '<img class="sa-bg" src="' + esc(Gallery.cover(a)) + '" alt="" aria-hidden="true">' +
+        '<img class="sa-photo" src="' + esc(Gallery.cover(a)) + '" alt="">' +
         '<span class="sa-shade"></span>' +
         '<span class="sa-count">' + Gallery.ICON_CAM + '<b class="num">' + a.photos.length + '</b></span>' +
         '<span class="sa-cap">' +
@@ -261,7 +263,7 @@ Store.ready(function () {
       if (!x || feat.getAttribute('data-album') === id) return;
       feat.setAttribute('data-album', id);
       feat.setAttribute('aria-label', x.title + ' 앨범 보기');
-      feat.querySelector('img').src = Gallery.cover(x);
+      feat.querySelectorAll('img').forEach(function (im) { im.src = Gallery.cover(x); });
       feat.querySelector('.sa-count b').textContent = x.photos.length;
       feat.querySelector('.sa-tag').textContent = x === albums[0] ? '최신 앨범' : '앨범';
       feat.querySelector('.sa-cap strong').textContent = x.title;

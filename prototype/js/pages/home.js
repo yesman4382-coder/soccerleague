@@ -71,28 +71,21 @@ Store.ready(function () {
       '</div>';
     }
     var a = albums[0];
-    var side = albums.slice(0, 4);
     return '<div class="s-album">' +
+      // 최신 앨범 사진을 패널 전체에 잘리지 않게 (누르면 사진 보기 창)
       '<button type="button" class="sa-feature" data-album="' + esc(a.id) + '" aria-label="' + esc(a.title) + ' 앨범 보기">' +
-        // 뒤: 같은 사진을 흐리게 깔아 빈 곳을 채움 / 앞: 사진 전체가 잘리지 않게
         '<img class="sa-bg" src="' + esc(Gallery.cover(a)) + '" alt="" aria-hidden="true">' +
         '<img class="sa-photo" src="' + esc(Gallery.cover(a)) + '" alt="">' +
-        '<span class="sa-shade"></span>' +
         '<span class="sa-count">' + Gallery.ICON_CAM + '<b class="num">' + a.photos.length + '</b></span>' +
-        '<span class="sa-cap">' +
+      '</button>' +
+      // 사진 아래: 앨범 이름·날짜 + 리그 앨범 바로가기
+      '<div class="sa-foot">' +
+        '<div class="sa-info">' +
           '<span class="sa-tag">최신 앨범</span>' +
           '<strong>' + esc(a.title) + '</strong>' +
           '<small>' + Gallery.dateText(a.date) + ' · 사진 ' + a.photos.length + '장</small>' +
-        '</span>' +
-      '</button>' +
-      '<div class="sa-side">' +
-        '<div class="sa-head"><h3>리그 앨범</h3><a href="' + UI.page('album.html') + '" class="link-arrow">전체</a></div>' +
-        '<ul class="sa-list">' + side.map(function (x, i) {
-          return '<li><button type="button" class="sa-item' + (i === 0 ? ' is-active' : '') + '" data-album="' + esc(x.id) + '">' +
-            '<span class="sa-thumb"><img src="' + esc(Gallery.cover(x)) + '" alt="" loading="lazy"></span>' +
-            '<span class="sa-text"><strong>' + esc(x.title) + '</strong><small>' + Gallery.dateText(x.date) + ' · ' + x.photos.length + '장</small></span>' +
-          '</button></li>';
-        }).join('') + '</ul>' +
+        '</div>' +
+        '<a href="' + UI.page('album.html') + '" class="btn btn-accent sa-go">리그 앨범 바로가기 →</a>' +
       '</div>' +
     '</div>';
   }
@@ -252,34 +245,9 @@ Store.ready(function () {
     startOrbit();
   }
 
-  // 앨범 패널: 목록에 마우스를 올리면 큰 사진이 바뀌고, 누르면 사진 보기 창이 열림
+  // 앨범 사진을 누르면 사진 보기 창이 열림
   var albumById = {};
   albums.forEach(function (x) { albumById[x.id] = x; });
-  var panel = track.querySelector('.s-album');
-  if (panel && albums.length) {
-    var feat = panel.querySelector('.sa-feature');
-    var showFeature = function (id) {
-      var x = albumById[id];
-      if (!x || feat.getAttribute('data-album') === id) return;
-      feat.setAttribute('data-album', id);
-      feat.setAttribute('aria-label', x.title + ' 앨범 보기');
-      feat.querySelectorAll('img').forEach(function (im) { im.src = Gallery.cover(x); });
-      feat.querySelector('.sa-count b').textContent = x.photos.length;
-      feat.querySelector('.sa-tag').textContent = x === albums[0] ? '최신 앨범' : '앨범';
-      feat.querySelector('.sa-cap strong').textContent = x.title;
-      feat.querySelector('.sa-cap small').textContent = Gallery.dateText(x.date) + ' · 사진 ' + x.photos.length + '장';
-      feat.classList.remove('is-swap'); void feat.offsetWidth; feat.classList.add('is-swap');
-      panel.querySelectorAll('.sa-item').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-album') === id); });
-    };
-    panel.addEventListener('mouseover', function (e) {
-      var b = e.target.closest('.sa-item');
-      if (b) showFeature(b.getAttribute('data-album'));
-    });
-    panel.addEventListener('focusin', function (e) {
-      var b = e.target.closest('.sa-item');
-      if (b) showFeature(b.getAttribute('data-album'));
-    });
-  }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-album]');
     if (b && albumById[b.getAttribute('data-album')]) Gallery.open(albumById[b.getAttribute('data-album')], 0);
